@@ -23,8 +23,23 @@
 
   </span>
 
-  <span class="checkbox-label">
-    {{ label }}
+
+  <!-- TEXT CONTENT -->
+
+  <span class="checkbox-content">
+
+    @if (label) {
+      <span class="checkbox-label">
+        {{ label }}
+      </span>
+    }
+
+    @if (description) {
+      <span class="checkbox-description">
+        {{ description }}
+      </span>
+    }
+
   </span>
 
 </label>

@@ -1,0 +1,75 @@
+@if (isOpen) {
+
+  <div
+    class="modal-backdrop"
+    (click)="onBackdropClick($event)"
+  >
+
+    <div
+      class="balina-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="title || 'Modal'"
+    >
+
+      <!-- HEADER -->
+
+      <div class="modal-header">
+
+        <div class="modal-heading">
+
+          @if (title) {
+
+            <h2 class="modal-title">
+              {{ title }}
+            </h2>
+
+          }
+
+          @if (description) {
+
+            <p class="modal-description">
+              {{ description }}
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- CLOSE -->
+
+        @if (showCloseButton) {
+
+          <button
+            type="button"
+            class="modal-close"
+            aria-label="Close modal"
+            [disabled]="disabled"
+            (click)="close()"
+          >
+
+            <span>
+              ×
+            </span>
+
+          </button>
+
+        }
+
+      </div>
+
+
+      <!-- DEVELOPER CONTENT -->
+
+      <div class="modal-body">
+
+        <ng-content></ng-content>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

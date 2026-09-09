@@ -1,48 +1,60 @@
-import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { Meta, StoryObj } from '@storybook/angular-vite';
 import { Checkbox } from './checkbox';
 
 const meta: Meta<Checkbox> = {
-
   title: 'Components/Checkbox',
-
   component: Checkbox,
 
   tags: ['autodocs'],
-  
+
   parameters: {
-    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'A reusable checkbox component that supports an optional label and description.'
+      }
+    }
   },
 
   argTypes: {
-
     label: {
       control: 'text',
+      description: 'Checkbox label.'
+    },
+
+    description: {
+      control: 'text',
+      description: 'Optional description displayed below the label.'
     },
 
     checked: {
       control: 'boolean',
-    },
-
-    clickable: {
-      control: 'boolean',
+      description: 'Controls whether the checkbox is checked.'
     },
 
     disabled: {
       control: 'boolean',
+      description: 'Disables the checkbox.'
+    },
+
+    clickable: {
+      control: 'boolean',
+      description: 'Controls whether the checkbox can be clicked.'
     },
 
     customClass: {
       control: 'text',
+      description: 'Custom CSS class applied to the component host.'
     },
 
     changed: {
-      action: 'changed',
+      action: 'changed'
     },
 
     clicked: {
-      action: 'clicked',
-    },
-  },
+      action: 'clicked'
+    }
+  }
 };
 
 export default meta;
@@ -50,147 +62,67 @@ export default meta;
 type Story = StoryObj<Checkbox>;
 
 
-// DEFAULT
+// Label only
 
 export const Default: Story = {
-
   args: {
-
-    label: 'Chart',
-
-    checked: true,
-
-    clickable: true,
-
-    disabled: false,
-
-    customClass: '',
-  },
-};
-
-
-// UNCHECKED
-
-export const Unchecked: Story = {
-
-  args: {
-
-    label: 'Chart',
-
+    label: 'Admin',
+    description: '',
     checked: false,
-
-    clickable: true,
-
     disabled: false,
-
-    customClass: '',
-  },
+    clickable: true
+  }
 };
 
 
-// CHECKED
+// Label + Description
+
+export const WithDescription: Story = {
+  args: {
+    label: 'VERTACC',
+    description: 'This name will help you identify this profile.',
+    checked: false,
+    disabled: false,
+    clickable: true
+  }
+};
+
+
+// Checked
 
 export const Checked: Story = {
-
   args: {
-
-    label: 'Chart',
-
+    label: 'Admin',
+    description: 'Administrator profile',
     checked: true,
-
-    clickable: true,
-
     disabled: false,
-
-    customClass: '',
-  },
+    clickable: true
+  }
 };
 
 
-// DISABLED
+// Disabled
 
 export const Disabled: Story = {
-
   args: {
-
-    label: 'Chart',
-
+    label: 'Admin',
+    description: 'This option is currently unavailable.',
     checked: false,
-
-    clickable: true,
-
     disabled: true,
-
-    customClass: '',
-  },
+    clickable: true
+  }
 };
 
 
-// DISABLED CHECKED
-
-export const DisabledChecked: Story = {
-
-  args: {
-
-    label: 'Chart',
-
-    checked: true,
-
-    clickable: true,
-
-    disabled: true,
-
-    customClass: '',
-  },
-};
-
-
-// CUSTOM CSS
+// Custom CSS
 
 export const CustomStyle: Story = {
-
   args: {
-
-    label: 'Chart',
-
-    checked: true,
-
-    clickable: true,
-
+    label: 'VERTACC',
+    description: 'This name will help you identify this profile.',
+    checked: false,
     disabled: false,
-
-    customClass: 'large-checkbox',
-  },
-
-  decorators: [
-
-    (story) => ({
-
-      ...story(),
-
-      styles: [
-
-        `
-        .large-checkbox {
-
-          --checkbox-size: 36px;
-
-          --checkbox-label-size: 20px;
-
-          --checkbox-gap: 12px;
-
-          --checkbox-radius: 8px;
-
-          --checkbox-checked-background: #2962ff;
-
-          --checkbox-checked-border: #2962ff;
-
-        }
-        `,
-
-      ],
-
-    }),
-
-  ],
+    clickable: true,
+    customClass: 'my-profile-checkbox'
+  }
 };

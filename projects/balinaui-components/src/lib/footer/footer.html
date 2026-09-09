@@ -1,0 +1,52 @@
+<footer class="balina-footer">
+
+  <!-- LEFT -->
+  <div class="footer-section footer-brand">
+
+    @if (showIcon && icon) {
+    <img
+        class="footer-icon"
+        [src]="icon"
+        alt="Footer icon"
+    />
+    }
+
+    <span class="footer-brand-text">
+      {{ brand }}
+    </span>
+
+  </div>
+
+
+  <!-- DIVIDER -->
+  @if (showDividers) {
+    <span class="footer-divider"></span>
+  }
+
+
+  <!-- CENTER -->
+  <div class="footer-section footer-copyright">
+
+    <span>
+      {{ copyright }}
+    </span>
+
+  </div>
+
+
+  <!-- DIVIDER -->
+  @if (showDividers) {
+    <span class="footer-divider"></span>
+  }
+
+
+  <!-- RIGHT -->
+  <div class="footer-section footer-updated">
+
+    <span>
+      Last Updated : {{ lastUpdated }}
+    </span>
+
+  </div>
+
+</footer>

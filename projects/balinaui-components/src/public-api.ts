@@ -15,3 +15,5 @@ export * from './lib/flight-card/flight-card';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/multi-select-dropdown/multi-select-dropdown';
 export * from './lib/checkbox/checkbox';
+export * from './lib/modal/modal';
+export * from './lib/footer/footer';

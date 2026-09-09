@@ -21,13 +21,7 @@ export class DateInput {
 
   @Input() readonly: boolean = false;
 
-  /**
-   * Developer custom CSS class.
-   *
-   * Example:
-   *
-   * customClass="flight-date"
-   */
+  // Developer custom CSS class. Example: customClass="flight-date"
   @Input()
   @HostBinding('class')
   customClass: string = '';
@@ -35,32 +29,22 @@ export class DateInput {
 
   // OUTPUTS
 
-  /**
-   * Emits the selected date as:
-   *
-   * YYYY-MM-DD
-   */
+  // Emits the selected date as YYYY-MM-DD.
   @Output()
   valueChange =
     new EventEmitter<string>();
 
-  /**
-   * Emits the selected Date object.
-   */
+  // Emits the selected Date object.
   @Output()
   dateChange =
     new EventEmitter<Date>();
 
-  /**
-   * Emits when the calendar opens/closes.
-   */
+  // Emits when the calendar opens/closes.
   @Output()
   openedChange =
     new EventEmitter<boolean>();
 
-  /**
-   * Developer click event.
-   */
+  // Developer click event.
   @Output()
   clicked =
     new EventEmitter<MouseEvent>();
@@ -287,9 +271,7 @@ export class DateInput {
       return;
     }
 
-    /*
-     * Create a clean Date object.
-     */
+    // Create a clean Date object.
     const selectedDate =
       new Date(
         date.getFullYear(),
@@ -391,9 +373,7 @@ export class DateInput {
         day
       );
 
-    /*
-     * Validate the date.
-     */
+    // Validate the date.
     if (
       date.getFullYear() !== year ||
       date.getMonth() !== month - 1 ||

@@ -1,11 +1,7 @@
-/*
-   HOST
- */
+/* HOST */
 
 :host {
-  /*
-     BALINA UI DESIGN TOKENS
- */
+  /* BALINA UI DESIGN TOKENS */
 
   --date-width: 300px;
 
@@ -49,9 +45,7 @@
 
   --date-disabled-text: #999999;
 
-  /*
-     HOST
- */
+  /* HOST */
 
   display: block;
 
@@ -64,9 +58,7 @@
   font-family: var(--date-font-family);
 }
 
-/*
-   CONTAINER
- */
+/* CONTAINER */
 
 .date-input-container {
   position: relative;
@@ -76,9 +68,7 @@
   box-sizing: border-box;
 }
 
-/*
-   FIELD
- */
+/* FIELD */
 
 .date-input-field {
   position: relative;
@@ -115,17 +105,13 @@
     background-color 0.2s ease;
 }
 
-/*
-   HOVER
- */
+/* HOVER */
 
 .date-input-field:hover {
   border-color: var(--date-border-hover);
 }
 
-/*
-   OPEN
- */
+/* OPEN */
 
 .date-input-open .date-input-field {
   border-color: var(--date-border-focus);
@@ -133,9 +119,7 @@
   box-shadow: 0 0 0 1px rgba(104, 71, 155, 0.12);
 }
 
-/*
-   LABEL
- */
+/* LABEL */
 
 .date-input-label {
   position: absolute;
@@ -161,9 +145,7 @@
   pointer-events: none;
 }
 
-/*
-   VALUE
- */
+/* VALUE */
 
 .date-input-value {
   overflow: hidden;
@@ -175,17 +157,13 @@
   color: var(--date-text);
 }
 
-/*
-   PLACEHOLDER
- */
+/* PLACEHOLDER */
 
 .date-input-placeholder {
   color: var(--date-placeholder);
 }
 
-/*
-   CALENDAR ICON
- */
+/* CALENDAR ICON */
 
 .calendar-icon {
   position: absolute;
@@ -203,9 +181,7 @@
   border-radius: 3px;
 }
 
-/*
-   CALENDAR TOP
- */
+/* CALENDAR TOP */
 
 .calendar-top {
   position: absolute;
@@ -219,9 +195,7 @@
   border-top: 1.8px solid var(--date-icon-color);
 }
 
-/*
-   CALENDAR RINGS
- */
+/* CALENDAR RINGS */
 
 .calendar-icon::before,
 .calendar-icon::after {
@@ -248,9 +222,7 @@
   right: 4px;
 }
 
-/*
-   DATE PICKER
- */
+/* DATE PICKER */
 
 .date-picker {
   position: absolute;
@@ -278,9 +250,7 @@
   box-shadow: var(--date-shadow);
 }
 
-/*
-   HEADER
- */
+/* HEADER */
 
 .date-picker-header {
   display: flex;
@@ -292,9 +262,7 @@
   margin-bottom: 14px;
 }
 
-/*
-   MONTH TITLE
- */
+/* MONTH TITLE */
 
 .month-title {
   font-size: 15px;
@@ -304,9 +272,7 @@
   color: var(--date-text);
 }
 
-/*
-   MONTH BUTTON
- */
+/* MONTH BUTTON */
 
 .month-button {
   width: 32px;
@@ -338,9 +304,7 @@
     color 0.15s ease;
 }
 
-/*
-   MONTH BUTTON HOVER
- */
+/* MONTH BUTTON HOVER */
 
 .month-button:hover {
   background: var(--date-hover);
@@ -348,9 +312,7 @@
   color: var(--date-primary);
 }
 
-/*
-   WEEK DAYS
- */
+/* WEEK DAYS */
 
 .week-days {
   display: grid;
@@ -368,9 +330,7 @@
   font-weight: 600;
 }
 
-/*
-   CALENDAR DAYS
- */
+/* CALENDAR DAYS */
 
 .calendar-days {
   display: grid;
@@ -380,9 +340,7 @@
   gap: 4px;
 }
 
-/*
-   CALENDAR DAY
- */
+/* CALENDAR DAY */
 
 .calendar-day {
   width: 100%;
@@ -414,25 +372,19 @@
     color 0.15s ease;
 }
 
-/*
-   DAY HOVER
- */
+/* DAY HOVER */
 
 .calendar-day:hover {
   background: var(--date-hover);
 }
 
-/*
-   OTHER MONTH
- */
+/* OTHER MONTH */
 
 .calendar-day.other-month {
   color: #c0c0c0;
 }
 
-/*
-   TODAY
- */
+/* TODAY */
 
 .calendar-day.today {
   border: 1px solid var(--date-primary);
@@ -440,9 +392,7 @@
   color: var(--date-primary);
 }
 
-/*
-   SELECTED
- */
+/* SELECTED */
 
 .calendar-day.selected {
   background: var(--date-selected);
@@ -452,10 +402,7 @@
   border: none;
 }
 
-/*
- * Selected + today:
- * selected state should have priority.
- */
+/* Selected + today: selected state should have priority. */
 
 .calendar-day.selected.today {
   background: var(--date-selected);
@@ -463,9 +410,7 @@
   color: var(--date-selected-text);
 }
 
-/*
-   DISABLED
- */
+/* DISABLED */
 
 .date-input-disabled .date-input-field {
   background: var(--date-disabled-background);
@@ -477,9 +422,7 @@
   cursor: not-allowed;
 }
 
-/*
-   RESPONSIVE
- */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
   :host {

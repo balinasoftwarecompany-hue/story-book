@@ -3052,6 +3052,395 @@
             }
         },
         {
+            "name": "Modal",
+            "id": "component-Modal-4d60acaab975aad72bf50f0d4f5f1e39fdd6c2ebbaa7b835324d1670d02368b579017847dcc18118e9701b75afc6209f01771832d02141712bbc84218848b5f8",
+            "file": "projects/balinaui-components/src/lib/modal/modal.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "brb-modal",
+            "styleUrls": [
+                "./modal.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./modal.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "coverageIgnore": false,
+                    "name": "closeButtonText",
+                    "defaultValue": "'Close'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 40,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "closeOnBackdropClick",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 34,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "closeOnEscape",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 36,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "customClass",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 30,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "description",
+                    "defaultValue": "'Select the roles or profiles you want to create and give them a name.'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 25,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "disabled",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 46,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "isOpen",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 28,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "saveButtonText",
+                    "defaultValue": "'Save'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 42,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "showCloseButton",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 32,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "showFooter",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 38,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "showSaveButton",
+                    "defaultValue": "true",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 44,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "title",
+                    "defaultValue": "'Create Profile'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 23,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "backdropClick",
+                    "coverageIgnore": false,
+                    "defaultValue": "new EventEmitter<MouseEvent>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 89,
+                    "type": "EventEmitter"
+                },
+                {
+                    "name": "closed",
+                    "coverageIgnore": false,
+                    "defaultValue": "new EventEmitter<void>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 81,
+                    "type": "EventEmitter"
+                },
+                {
+                    "name": "opened",
+                    "coverageIgnore": false,
+                    "defaultValue": "new EventEmitter<void>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 77,
+                    "type": "EventEmitter"
+                },
+                {
+                    "name": "saved",
+                    "coverageIgnore": false,
+                    "defaultValue": "new EventEmitter<MouseEvent>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 85,
+                    "type": "EventEmitter"
+                }
+            ],
+            "propertiesClass": [],
+            "methodsClass": [
+                {
+                    "name": "close",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 113,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                },
+                {
+                    "name": "onBackdropClick",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 143,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "onEscape",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 172,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "decorators": [
+                        {
+                            "name": "HostListener",
+                            "stringifiedArguments": "'document:keydown.escape'"
+                        }
+                    ],
+                    "modifierKind": [
+                        171
+                    ]
+                },
+                {
+                    "name": "onSave",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 129,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "open",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 97,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [
+                {
+                    "coverageIgnore": false,
+                    "name": "class",
+                    "actualName": "hostClasses",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 54,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "hostListeners": [
+                {
+                    "coverageIgnore": false,
+                    "name": "document:keydown.escape",
+                    "args": [],
+                    "argsDecorator": [],
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 172
+                }
+            ],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {\n  Component,\n  Input,\n  Output,\n  EventEmitter,\n  HostBinding,\n  HostListener\n} from '@angular/core';\n\n@Component({\n  selector: 'brb-modal',\n  standalone: true,\n  imports: [],\n  templateUrl: './modal.html',\n  styleUrl: './modal.css',\n})\nexport class Modal {\n\n  // =========================================\n  // INPUTS\n  // =========================================\n\n  @Input() title: string = 'Create Profile';\n\n  @Input() description: string =\n    'Select the roles or profiles you want to create and give them a name.';\n\n  @Input() isOpen: boolean = true;\n\n  @Input() customClass: string = '';\n\n  @Input() showCloseButton: boolean = true;\n\n  @Input() closeOnBackdropClick: boolean = true;\n\n  @Input() closeOnEscape: boolean = true;\n\n  @Input() showFooter: boolean = true;\n\n  @Input() closeButtonText: string = 'Close';\n\n  @Input() saveButtonText: string = 'Save';\n\n  @Input() showSaveButton: boolean = true;\n\n  @Input() disabled: boolean = false;\n\n\n  // =========================================\n  // HOST CLASSES\n  // =========================================\n\n  @HostBinding('class')\n  get hostClasses(): string {\n\n    return [\n      this.customClass,\n\n      this.isOpen\n        ? 'modal-open'\n        : 'modal-closed',\n\n      this.disabled\n        ? 'modal-disabled'\n        : ''\n    ]\n      .filter(Boolean)\n      .join(' ');\n  }\n\n\n  // =========================================\n  // OUTPUT EVENTS\n  // =========================================\n\n  @Output()\n  opened =\n    new EventEmitter<void>();\n\n  @Output()\n  closed =\n    new EventEmitter<void>();\n\n  @Output()\n  saved =\n    new EventEmitter<MouseEvent>();\n\n  @Output()\n  backdropClick =\n    new EventEmitter<MouseEvent>();\n\n\n  // =========================================\n  // OPEN\n  // =========================================\n\n  open(): void {\n\n    if (this.disabled) {\n      return;\n    }\n\n    this.isOpen = true;\n\n    this.opened.emit();\n  }\n\n\n  // =========================================\n  // CLOSE\n  // =========================================\n\n  close(): void {\n\n    if (this.disabled) {\n      return;\n    }\n\n    this.isOpen = false;\n\n    this.closed.emit();\n  }\n\n\n  // =========================================\n  // SAVE\n  // =========================================\n\n  onSave(event: MouseEvent): void {\n\n    if (this.disabled) {\n      return;\n    }\n\n    this.saved.emit(event);\n  }\n\n\n  // =========================================\n  // BACKDROP CLICK\n  // =========================================\n\n  onBackdropClick(event: MouseEvent): void {\n\n    if (\n      this.disabled ||\n      !this.closeOnBackdropClick\n    ) {\n      return;\n    }\n\n    const target =\n      event.target as HTMLElement;\n\n    const currentTarget =\n      event.currentTarget as HTMLElement;\n\n    if (target === currentTarget) {\n\n      this.backdropClick.emit(event);\n\n      this.close();\n    }\n  }\n\n\n  // =========================================\n  // ESCAPE KEY\n  // =========================================\n\n  @HostListener('document:keydown.escape')\n  onEscape(): void {\n\n    if (\n      this.isOpen &&\n      this.closeOnEscape &&\n      !this.disabled\n    ) {\n\n      this.close();\n    }\n  }\n}",
+            "styleUrl": "./modal.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "/*\n   BALINA MODAL\n*/\n\n\n/*\n   HOST\n*/\n\n:host {\n\n  /* SIZE */\n\n  --modal-width: 620px;\n\n  --modal-max-width: calc(100vw - 32px);\n\n  --modal-max-height: calc(100vh - 40px);\n\n\n  /* SPACING */\n\n  --modal-padding: 24px;\n\n  --modal-header-gap: 8px;\n\n  --modal-body-gap: 20px;\n\n  --modal-footer-gap: 12px;\n\n\n  /* COLORS */\n\n  --modal-background: #ffffff;\n\n  --modal-text-color: #111111;\n\n  --modal-description-color: #333333;\n\n  --modal-border: 1.5px solid #777777;\n\n  --modal-backdrop: rgba(0, 0, 0, 0.35);\n\n\n  /* BORDER */\n\n  --modal-radius: 10px;\n\n\n  /* TITLE */\n\n  --modal-title-size: 26px;\n\n  --modal-title-weight: 700;\n\n  --modal-description-size: 16px;\n\n  --modal-description-weight: 400;\n\n\n  /* CLOSE */\n\n  --modal-close-size: 32px;\n\n  --modal-close-font-size: 32px;\n\n  --modal-close-color: #333333;\n\n  --modal-close-hover: #f1f1f1;\n\n\n  /* BUTTON */\n\n  --modal-button-height: 40px;\n\n  --modal-button-padding: 0 26px;\n\n  --modal-button-radius: 6px;\n\n  --modal-button-font-size: 16px;\n\n  --modal-button-font-weight: 600;\n\n\n  /* SAVE BUTTON */\n\n  --modal-save-background: #ffffff;\n\n  --modal-save-border: 1px solid #c8c8c8;\n\n  --modal-save-color: #111111;\n\n\n  /* CLOSE BUTTON */\n\n  --modal-close-background: #ffffff;\n\n  --modal-close-border: 1px solid #c8c8c8;\n\n  --modal-close-color-button: #111111;\n\n\n  /* FONT */\n\n  --modal-font-family:\n    Arial,\n    Helvetica,\n    sans-serif;\n\n\n  /* HOST */\n\n  display: block;\n\n  width: 100%;\n\n  font-family: var(--modal-font-family);\n\n  box-sizing: border-box;\n}\n\n\n/*\n   CLOSED\n*/\n\n:host(.modal-closed) {\n\n  display: none;\n}\n\n\n/*\n   DISABLED\n*/\n\n:host(.modal-disabled) {\n\n  opacity: 0.7;\n}\n\n\n/*\n   BACKDROP\n*/\n\n.modal-backdrop {\n\n  position: fixed;\n\n  inset: 0;\n\n  z-index: 1000;\n\n  display: flex;\n\n  align-items: center;\n\n  justify-content: center;\n\n  padding: 20px;\n\n  box-sizing: border-box;\n\n  background: var(--modal-backdrop);\n\n  overflow-y: auto;\n}\n\n\n/*\n   MAIN MODAL\n*/\n\n.balina-modal {\n\n  width: var(--modal-width);\n\n  max-width: var(--modal-max-width);\n\n  max-height: var(--modal-max-height);\n\n  display: flex;\n\n  flex-direction: column;\n\n  box-sizing: border-box;\n\n  background: var(--modal-background);\n\n  border: var(--modal-border);\n\n  border-radius: var(--modal-radius);\n\n  color: var(--modal-text-color);\n\n  font-family: var(--modal-font-family);\n\n  overflow: hidden;\n\n  box-shadow:\n    0 12px 35px\n    rgba(0, 0, 0, 0.18);\n\n  animation:\n    modal-enter 0.18s ease;\n}\n\n\n/*\n   HEADER\n*/\n\n.modal-header {\n\n  flex: 0 0 auto;\n\n  display: flex;\n\n  align-items: flex-start;\n\n  justify-content: space-between;\n\n  gap: 20px;\n\n  padding:\n    var(--modal-padding);\n\n  box-sizing: border-box;\n}\n\n\n/*\n   HEADING\n*/\n\n.modal-heading {\n\n  min-width: 0;\n\n  flex: 1 1 auto;\n\n  display: flex;\n\n  flex-direction: column;\n\n  gap: var(--modal-header-gap);\n}\n\n\n/*\n   TITLE\n*/\n\n.modal-title {\n\n  margin: 0;\n\n  padding: 0;\n\n  color: var(--modal-text-color);\n\n  font-size: var(--modal-title-size);\n\n  font-weight: var(--modal-title-weight);\n\n  line-height: 1.2;\n\n  word-break: break-word;\n}\n\n\n/*\n   DESCRIPTION\n*/\n\n.modal-description {\n\n  margin: 0;\n\n  padding: 0;\n\n  color: var(--modal-description-color);\n\n  font-size: var(--modal-description-size);\n\n  font-weight: var(--modal-description-weight);\n\n  line-height: 1.45;\n\n  word-break: break-word;\n\n  overflow-wrap: anywhere;\n}\n\n\n/*\n   CLOSE BUTTON\n*/\n\n.modal-close {\n\n  width: var(--modal-close-size);\n\n  height: var(--modal-close-size);\n\n  min-width: var(--modal-close-size);\n\n  flex: 0 0 var(--modal-close-size);\n\n  display: flex;\n\n  align-items: center;\n\n  justify-content: center;\n\n  padding: 0;\n\n  border: none;\n\n  background: transparent;\n\n  color: var(--modal-close-color);\n\n  border-radius: 6px;\n\n  cursor: pointer;\n\n  font-family: inherit;\n\n  transition:\n    background-color 0.15s ease,\n    transform 0.15s ease;\n}\n\n\n.modal-close span {\n\n  display: block;\n\n  font-size: var(--modal-close-font-size);\n\n  line-height: 1;\n}\n\n\n.modal-close:hover {\n\n  background:\n    var(--modal-close-hover);\n\n}\n\n\n.modal-close:active {\n\n  transform: scale(0.94);\n\n}\n\n\n.modal-close:disabled {\n\n  cursor: not-allowed;\n\n  opacity: 0.5;\n}\n\n\n/*\n   BODY\n*/\n\n.modal-body {\n\n  flex: 1 1 auto;\n\n  min-height: 0;\n\n  display: flex;\n\n  flex-direction: column;\n\n  gap: var(--modal-body-gap);\n\n  padding:\n    0 var(--modal-padding)\n    var(--modal-padding);\n\n  box-sizing: border-box;\n\n  overflow-y: auto;\n\n  overflow-x: hidden;\n}\n\n\n/*\n   DEVELOPER CONTENT\n\n   Images\n*/\n\n.modal-body img {\n\n  display: block;\n\n  max-width: 100%;\n\n  width: auto;\n\n  height: auto;\n\n  object-fit: contain;\n}\n\n\n/*\n   GRAPH\n*/\n\n.modal-body canvas {\n\n  display: block;\n\n  width: 100%;\n\n  max-width: 100%;\n\n  height: auto;\n}\n\n\n/*\n   SVG\n*/\n\n.modal-body svg {\n\n  display: block;\n\n  max-width: 100%;\n\n  height: auto;\n}\n\n\n/*\n   TEXT\n*/\n\n.modal-body p {\n\n  margin: 0;\n\n  line-height: 1.5;\n\n  overflow-wrap: anywhere;\n}\n\n\n/*\n   FOOTER\n*/\n\n.modal-footer {\n\n  flex: 0 0 auto;\n\n  display: flex;\n\n  align-items: center;\n\n  justify-content: space-between;\n\n  gap: var(--modal-footer-gap);\n\n  padding:\n    0 var(--modal-padding)\n    var(--modal-padding);\n\n  box-sizing: border-box;\n}\n\n\n/*\n   BUTTON\n*/\n\n.modal-button {\n\n  min-width: 110px;\n\n  height: var(--modal-button-height);\n\n  padding: var(--modal-button-padding);\n\n  display: inline-flex;\n\n  align-items: center;\n\n  justify-content: center;\n\n  box-sizing: border-box;\n\n  border-radius: var(--modal-button-radius);\n\n  font-family: inherit;\n\n  font-size: var(--modal-button-font-size);\n\n  font-weight: var(--modal-button-font-weight);\n\n  line-height: 1;\n\n  cursor: pointer;\n\n  white-space: nowrap;\n\n  transition:\n    background-color 0.15s ease,\n    border-color 0.15s ease,\n    transform 0.1s ease;\n}\n\n\n/*\n   CLOSE BUTTON\n*/\n\n.modal-close-button {\n\n  background:\n    var(--modal-close-background);\n\n  border:\n    var(--modal-close-border);\n\n  color:\n    var(--modal-close-color-button);\n}\n\n\n.modal-close-button:hover {\n\n  background: #f5f5f5;\n}\n\n\n/*\n   SAVE BUTTON\n*/\n\n.modal-save-button {\n\n  background:\n    var(--modal-save-background);\n\n  border:\n    var(--modal-save-border);\n\n  color:\n    var(--modal-save-color);\n}\n\n\n.modal-save-button:hover {\n\n  background: #f5f5f5;\n}\n\n\n.modal-button:active {\n\n  transform: translateY(1px);\n}\n\n\n.modal-button:disabled {\n\n  cursor: not-allowed;\n\n  opacity: 0.5;\n\n  transform: none;\n}\n\n\n/*\n   SCROLLBAR\n*/\n\n.modal-body::-webkit-scrollbar {\n\n  width: 6px;\n}\n\n\n.modal-body::-webkit-scrollbar-track {\n\n  background: transparent;\n}\n\n\n.modal-body::-webkit-scrollbar-thumb {\n\n  background: #b8b8b8;\n\n  border-radius: 10px;\n}\n\n\n/*\n   ANIMATION\n*/\n\n@keyframes modal-enter {\n\n  from {\n\n    opacity: 0;\n\n    transform: translateY(10px) scale(0.98);\n  }\n\n  to {\n\n    opacity: 1;\n\n    transform: translateY(0) scale(1);\n  }\n}\n\n\n/*\n   CUSTOM CLASS EXAMPLE\n\n   Developer:\n\n   customClass=\"profile-modal\"\n\n*/\n\n:host(.profile-modal) {\n\n  --modal-width: 620px;\n\n  --modal-radius: 10px;\n\n  --modal-padding: 28px;\n\n  --modal-title-size: 28px;\n}\n\n\n/*\n   LARGE MODAL\n\n   Developer:\n\n   customClass=\"large-modal\"\n\n*/\n\n:host(.large-modal) {\n\n  --modal-width: 900px;\n\n  --modal-max-height: calc(100vh - 30px);\n}\n\n\n/*\n   SMALL MODAL\n*/\n\n:host(.small-modal) {\n\n  --modal-width: 420px;\n\n  --modal-title-size: 22px;\n\n  --modal-padding: 20px;\n}\n\n\n/*\n   RESPONSIVE\n*/\n\n@media (max-width: 768px) {\n\n  :host {\n\n    --modal-width: 100%;\n\n    --modal-max-width: calc(100vw - 24px);\n\n    --modal-title-size: 24px;\n\n    --modal-padding: 22px;\n  }\n\n  .modal-backdrop {\n\n    padding: 12px;\n  }\n\n  .modal-footer {\n\n    gap: 10px;\n  }\n}\n\n\n/*\n   MOBILE\n*/\n\n@media (max-width: 480px) {\n\n  :host {\n\n    --modal-max-width: calc(100vw - 16px);\n\n    --modal-title-size: 21px;\n\n    --modal-description-size: 14px;\n\n    --modal-padding: 18px;\n\n    --modal-button-height: 42px;\n\n    --modal-button-font-size: 15px;\n  }\n\n  .modal-backdrop {\n\n    align-items: center;\n\n    padding: 8px;\n  }\n\n  .modal-header {\n\n    gap: 10px;\n  }\n\n  .modal-footer {\n\n    flex-direction: column-reverse;\n\n    align-items: stretch;\n  }\n\n  .modal-button {\n\n    width: 100%;\n  }\n}",
+                    "styleUrl": "./modal.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "accessors": {
+                "hostClasses": {
+                    "name": "hostClasses",
+                    "getSignature": {
+                        "name": "hostClasses",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 54,
+                        "rawdescription": "\n",
+                        "description": ""
+                    }
+                }
+            },
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            },
+            "templateData": "@if (isOpen) {\n\n  <div\n    class=\"modal-backdrop\"\n    (click)=\"onBackdropClick($event)\"\n  >\n\n    <div\n      class=\"balina-modal\"\n      role=\"dialog\"\n      aria-modal=\"true\"\n      [attr.aria-label]=\"title\"\n    >\n\n      <!-- HEADER -->\n\n      <div class=\"modal-header\">\n\n        <div class=\"modal-heading\">\n\n          @if (title) {\n\n            <h2 class=\"modal-title\">\n              {{ title }}\n            </h2>\n\n          }\n\n          @if (description) {\n\n            <p class=\"modal-description\">\n              {{ description }}\n            </p>\n\n          }\n\n        </div>\n\n\n        <!-- CLOSE -->\n\n        @if (showCloseButton) {\n\n          <button\n            type=\"button\"\n            class=\"modal-close\"\n            aria-label=\"Close modal\"\n            [disabled]=\"disabled\"\n            (click)=\"close()\"\n          >\n\n            <span aria-hidden=\"true\">\n              ×\n            </span>\n\n          </button>\n\n        }\n\n      </div>\n\n\n      <!-- BODY -->\n\n      <div class=\"modal-body\">\n\n        <!--\n          Developer can put:\n          inputs\n          forms\n          dropdowns\n          cards\n          images\n          graphs\n          tables\n          text\n          anything\n        -->\n\n        <ng-content></ng-content>\n\n      </div>\n\n\n      <!-- FOOTER -->\n\n      @if (showFooter) {\n\n        <div class=\"modal-footer\">\n\n          @if (closeButtonText) {\n\n            <button\n              type=\"button\"\n              class=\"modal-button modal-close-button\"\n              [disabled]=\"disabled\"\n              (click)=\"close()\"\n            >\n              {{ closeButtonText }}\n            </button>\n\n          }\n\n\n          @if (showSaveButton) {\n\n            <button\n              type=\"button\"\n              class=\"modal-button modal-save-button\"\n              [disabled]=\"disabled\"\n              (click)=\"onSave($event)\"\n            >\n              {{ saveButtonText }}\n            </button>\n\n          }\n\n        </div>\n\n      }\n\n    </div>\n\n  </div>\n\n}"
+        },
+        {
             "name": "MultiSelectDropdown",
             "id": "component-MultiSelectDropdown-bb89cfbce287dcf47c656974e8663ea52295ca3341fdf780cd6291b0c3d0b70ff7d73b864bb4b482f8fb992c085ed290e4fb4001b1054f82518b937c14b2d501",
             "file": "projects/balinaui-components/src/lib/multi-select-dropdown/multi-select-dropdown.ts",
@@ -4763,23 +5152,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n\n  args: {\n\n    title: 'Last 24 hours',\n\n    month: 'Jul',\n\n    day: 9,\n\n    description:\n      '156 flights were monitored with 96.8% on-time performance. Minor delays occurred due to weather and air traffic.',\n\n    customClass: '',\n    clickable: true,\n    disabled: false\n  }\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/button/button.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    label:\n      'Button',\n\n    type:\n      'button',\n\n    disabled:\n      false,\n\n    loading:\n      false,\n\n    clickable:\n      true,\n\n    customClass:\n      ''\n  }\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    title: 'Last 24 hours',\n\n    month: 'Jul',\n\n    day: 9,\n\n    description:\n      '156 flights were monitored with 96.8% on-time performance. Minor delays occurred due to weather and air traffic.',\n\n    customClass: '',\n    clickable: true,\n    disabled: false\n  }\n}"
             },
             {
                 "name": "Default",
@@ -4835,6 +5224,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n    title: 'GMT',\n    clickable: false,\n    disabled: false,\n    customClass: 'auto-card'\n  }\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    title: 'Create Profile',\n\n    description:\n      'Select the roles or profiles you want to create and give them a name.',\n\n    isOpen: true,\n\n    customClass: '',\n\n    showCloseButton: true,\n\n    closeOnBackdropClick: true,\n\n    closeOnEscape: true,\n\n    showFooter: true,\n\n    showSaveButton: true,\n\n    closeButtonText: 'Close',\n\n    saveButtonText: 'Save',\n\n    disabled: false\n  },\n\n  render: (args) => ({\n\n    props: args,\n\n    template: `\n\n      <brb-modal\n        [title]=\"title\"\n        [description]=\"description\"\n        [isOpen]=\"isOpen\"\n        [customClass]=\"customClass\"\n        [showCloseButton]=\"showCloseButton\"\n        [closeOnBackdropClick]=\"closeOnBackdropClick\"\n        [closeOnEscape]=\"closeOnEscape\"\n        [showFooter]=\"showFooter\"\n        [showSaveButton]=\"showSaveButton\"\n        [closeButtonText]=\"closeButtonText\"\n        [saveButtonText]=\"saveButtonText\"\n        [disabled]=\"disabled\"\n\n        (opened)=\"opened.emit()\"\n        (closed)=\"closed.emit()\"\n        (saved)=\"saved.emit($event)\"\n        (backdropClick)=\"backdropClick.emit($event)\"\n      >\n\n        <div class=\"storybook-modal-content\">\n\n          <label>\n            Profile Name\n          </label>\n\n          <input\n            type=\"text\"\n            placeholder=\"Enter a name for the selected profile(s)\"\n          >\n\n          <p>\n            This name will help you identify this profile.\n          </p>\n\n          <div class=\"storybook-content-area\">\n          </div>\n\n        </div>\n\n      </brb-modal>\n\n    `\n  })\n}"
             },
             {
                 "name": "Default",
@@ -5002,6 +5402,17 @@
                 "defaultValue": "{\n  args: {\n    size: 'large',\n    label: 'Button',\n  },\n}"
             },
             {
+                "name": "Large",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    title: 'Large Modal',\n\n    description:\n      'A larger modal suitable for graphs, tables and detailed content.',\n\n    isOpen: true,\n\n    customClass: 'large-modal'\n  },\n\n  render: (args) => ({\n\n    props: args,\n\n    template: `\n\n      <brb-modal\n        [title]=\"title\"\n        [description]=\"description\"\n        [isOpen]=\"isOpen\"\n        [customClass]=\"customClass\"\n      >\n\n        <div\n          style=\"\n            min-height:300px;\n            display:flex;\n            align-items:center;\n            justify-content:center;\n          \"\n        >\n\n          Developer content goes here\n\n        </div>\n\n      </brb-modal>\n\n    `\n  })\n}"
+            },
+            {
                 "name": "Loading",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5126,17 +5537,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<Card>",
-                "defaultValue": "{\n\n  title: 'Components/Card',\n\n  component: Card,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    title: {\n      control: 'text'\n    },\n\n    month: {\n      control: 'text'\n    },\n\n    day: {\n      control: 'text'\n    },\n\n    description: {\n      control: 'text'\n    },\n\n    cardClick: {\n      action: 'cardClick'\n    }\n  }\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/button/button.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5148,12 +5548,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<Card>",
+                "defaultValue": "{\n\n  title: 'Components/Card',\n\n  component: Card,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    title: {\n      control: 'text'\n    },\n\n    month: {\n      control: 'text'\n    },\n\n    day: {\n      control: 'text'\n    },\n\n    description: {\n      control: 'text'\n    },\n\n    cardClick: {\n      action: 'cardClick'\n    }\n  }\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/checkbox/checkbox.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<Checkbox>",
-                "defaultValue": "{\n\n  title: 'Components/Checkbox',\n\n  component: Checkbox,\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    checked: {\n      control: 'boolean',\n    },\n\n    clickable: {\n      control: 'boolean',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    changed: {\n      action: 'changed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
+                "defaultValue": "{\n\n  title: 'Components/Checkbox',\n\n  component: Checkbox,\n\n  tags: ['autodocs'],\n  \n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    checked: {\n      control: 'boolean',\n    },\n\n    clickable: {\n      control: 'boolean',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    changed: {\n      action: 'changed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5203,12 +5614,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<Modal>",
+                "defaultValue": "{\n\n  title: 'Components/Modal',\n\n  component: Modal,\n\n  tags: ['autodocs'],\n\n  argTypes: {\n\n    title: {\n      control: 'text',\n      description: 'Modal title.'\n    },\n\n    description: {\n      control: 'text',\n      description: 'Description displayed below the title.'\n    },\n\n    isOpen: {\n      control: 'boolean',\n      description: 'Controls whether the modal is visible.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer custom CSS class applied to the host.'\n    },\n\n    showCloseButton: {\n      control: 'boolean',\n      description: 'Shows or hides the top close button.'\n    },\n\n    closeOnBackdropClick: {\n      control: 'boolean',\n      description: 'Closes the modal when clicking outside the modal.'\n    },\n\n    closeOnEscape: {\n      control: 'boolean',\n      description: 'Closes the modal when Escape is pressed.'\n    },\n\n    showFooter: {\n      control: 'boolean',\n      description: 'Shows or hides the footer.'\n    },\n\n    showSaveButton: {\n      control: 'boolean',\n      description: 'Shows or hides the Save button.'\n    },\n\n    closeButtonText: {\n      control: 'text',\n      description: 'Text displayed on the close button.'\n    },\n\n    saveButtonText: {\n      control: 'text',\n      description: 'Text displayed on the save button.'\n    },\n\n    disabled: {\n      control: 'boolean',\n      description: 'Disables modal actions.'\n    },\n\n    opened: {\n      action: 'opened',\n      description: 'Emitted when the modal opens.'\n    },\n\n    closed: {\n      action: 'closed',\n      description: 'Emitted when the modal closes.'\n    },\n\n    saved: {\n      action: 'saved',\n      description: 'Emitted when Save is clicked.'\n    },\n\n    backdropClick: {\n      action: 'backdropClick',\n      description: 'Emitted when the backdrop is clicked.'\n    }\n  }\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/multi-select-dropdown/multi-select-dropdown.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<MultiSelectDropdown>",
-                "defaultValue": "{\n  title: 'Components/Multi Select Dropdown',\n  component: MultiSelectDropdown,\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    placeholder: {\n      control: 'text',\n    },\n\n    options: {\n      control: 'object',\n    },\n\n    selectedValues: {\n      control: 'object',\n    },\n\n    useCheckbox: {\n      control: 'boolean',\n      description:\n        'Show checkboxes and allow multiple selections',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    selectionChange: {\n      action: 'selectionChange',\n    },\n\n    opened: {\n      action: 'opened',\n    },\n\n    closed: {\n      action: 'closed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
+                "defaultValue": "{\n  title: 'Components/Multi Select Dropdown',\n  component: MultiSelectDropdown,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    placeholder: {\n      control: 'text',\n    },\n\n    options: {\n      control: 'object',\n    },\n\n    selectedValues: {\n      control: 'object',\n    },\n\n    useCheckbox: {\n      control: 'boolean',\n      description:\n        'Show checkboxes and allow multiple selections',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    selectionChange: {\n      action: 'selectionChange',\n    },\n\n    opened: {\n      action: 'opened',\n    },\n\n    closed: {\n      action: 'closed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5219,7 +5641,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<Navbar>",
-                "defaultValue": "{\n  title: 'Components/Navbar',\n  component: Navbar,\n  parameters: {\n      layout: 'fullscreen',\n    },\n  decorators: [\n    applicationConfig({\n      providers: [\n        provideRouter([])\n      ]\n    })\n  ]\n,\n  argTypes: {\n    brand: { control: 'text' },\n    links: { control: 'object' },\n    initiallyLoggedIn: { control: 'boolean' },\n    login: { action: 'logged in' },\n    logout: { action: 'logged out' },\n  },\n}"
+                "defaultValue": "{\n  title: 'Components/Navbar',\n  component: Navbar,\n  \n  tags: ['autodocs'],\n\n  parameters: {\n      layout: 'fullscreen',\n    },\n  decorators: [\n    applicationConfig({\n      providers: [\n        provideRouter([])\n      ]\n    })\n  ]\n,\n  argTypes: {\n    brand: { control: 'text' },\n    links: { control: 'object' },\n    initiallyLoggedIn: { control: 'boolean' },\n    login: { action: 'logged in' },\n    logout: { action: 'logged out' },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5453,6 +5875,17 @@
                 "defaultValue": "{\n  args: {\n    size: 'small',\n    label: 'Button',\n  },\n}"
             },
             {
+                "name": "Small",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    title: 'Confirm Action',\n\n    description:\n      'Are you sure you want to continue?',\n\n    isOpen: true,\n\n    customClass: 'small-modal',\n\n    showFooter: true\n  }\n}"
+            },
+            {
                 "name": "Unchecked",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5611,8 +6044,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<Card>",
-                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
+                "rawtype": "StoryObj<Button>",
+                "file": "projects/balinaui-components/src/lib/button/button.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5624,8 +6057,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<Button>",
-                "file": "projects/balinaui-components/src/lib/button/button.stories.ts",
+                "rawtype": "StoryObj<Card>",
+                "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5691,6 +6124,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<GraphCard>",
                 "file": "projects/balinaui-components/src/lib/graph-card/graph-card.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<Modal>",
+                "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5795,7 +6241,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Meta<MultiSelectDropdown>",
-                    "defaultValue": "{\n  title: 'Components/Multi Select Dropdown',\n  component: MultiSelectDropdown,\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    placeholder: {\n      control: 'text',\n    },\n\n    options: {\n      control: 'object',\n    },\n\n    selectedValues: {\n      control: 'object',\n    },\n\n    useCheckbox: {\n      control: 'boolean',\n      description:\n        'Show checkboxes and allow multiple selections',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    selectionChange: {\n      action: 'selectionChange',\n    },\n\n    opened: {\n      action: 'opened',\n    },\n\n    closed: {\n      action: 'closed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
+                    "defaultValue": "{\n  title: 'Components/Multi Select Dropdown',\n  component: MultiSelectDropdown,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    placeholder: {\n      control: 'text',\n    },\n\n    options: {\n      control: 'object',\n    },\n\n    selectedValues: {\n      control: 'object',\n    },\n\n    useCheckbox: {\n      control: 'boolean',\n      description:\n        'Show checkboxes and allow multiple selections',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    selectionChange: {\n      action: 'selectionChange',\n    },\n\n    opened: {\n      action: 'opened',\n    },\n\n    closed: {\n      action: 'closed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
                 },
                 {
                     "name": "NormalDropdown",
@@ -5918,7 +6364,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Meta<Checkbox>",
-                    "defaultValue": "{\n\n  title: 'Components/Checkbox',\n\n  component: Checkbox,\n\n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    checked: {\n      control: 'boolean',\n    },\n\n    clickable: {\n      control: 'boolean',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    changed: {\n      action: 'changed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
+                    "defaultValue": "{\n\n  title: 'Components/Checkbox',\n\n  component: Checkbox,\n\n  tags: ['autodocs'],\n  \n  parameters: {\n    layout: 'centered',\n  },\n\n  argTypes: {\n\n    label: {\n      control: 'text',\n    },\n\n    checked: {\n      control: 'boolean',\n    },\n\n    clickable: {\n      control: 'boolean',\n    },\n\n    disabled: {\n      control: 'boolean',\n    },\n\n    customClass: {\n      control: 'text',\n    },\n\n    changed: {\n      action: 'changed',\n    },\n\n    clicked: {\n      action: 'clicked',\n    },\n  },\n}"
                 },
                 {
                     "name": "Unchecked",
@@ -6157,7 +6603,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Meta<Navbar>",
-                    "defaultValue": "{\n  title: 'Components/Navbar',\n  component: Navbar,\n  parameters: {\n      layout: 'fullscreen',\n    },\n  decorators: [\n    applicationConfig({\n      providers: [\n        provideRouter([])\n      ]\n    })\n  ]\n,\n  argTypes: {\n    brand: { control: 'text' },\n    links: { control: 'object' },\n    initiallyLoggedIn: { control: 'boolean' },\n    login: { action: 'logged in' },\n    logout: { action: 'logged out' },\n  },\n}"
+                    "defaultValue": "{\n  title: 'Components/Navbar',\n  component: Navbar,\n  \n  tags: ['autodocs'],\n\n  parameters: {\n      layout: 'fullscreen',\n    },\n  decorators: [\n    applicationConfig({\n      providers: [\n        provideRouter([])\n      ]\n    })\n  ]\n,\n  argTypes: {\n    brand: { control: 'text' },\n    links: { control: 'object' },\n    initiallyLoggedIn: { control: 'boolean' },\n    login: { action: 'logged in' },\n    logout: { action: 'logged out' },\n  },\n}"
                 }
             ],
             "projects/balinaui-components/src/lib/breadcrumb/breadcrumb.stories.ts": [
@@ -6623,6 +7069,52 @@
                     "defaultValue": "{\n\n  args: {\n\n    label: 'Last 24 Hours',\n\n    value: '24h',\n\n    selectedValue: '24h',\n\n    customClass: '',\n\n    clickable: true,\n\n    disabled: false\n  }\n}"
                 }
             ],
+            "projects/balinaui-components/src/lib/modal/modal.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n\n  args: {\n\n    title: 'Create Profile',\n\n    description:\n      'Select the roles or profiles you want to create and give them a name.',\n\n    isOpen: true,\n\n    customClass: '',\n\n    showCloseButton: true,\n\n    closeOnBackdropClick: true,\n\n    closeOnEscape: true,\n\n    showFooter: true,\n\n    showSaveButton: true,\n\n    closeButtonText: 'Close',\n\n    saveButtonText: 'Save',\n\n    disabled: false\n  },\n\n  render: (args) => ({\n\n    props: args,\n\n    template: `\n\n      <brb-modal\n        [title]=\"title\"\n        [description]=\"description\"\n        [isOpen]=\"isOpen\"\n        [customClass]=\"customClass\"\n        [showCloseButton]=\"showCloseButton\"\n        [closeOnBackdropClick]=\"closeOnBackdropClick\"\n        [closeOnEscape]=\"closeOnEscape\"\n        [showFooter]=\"showFooter\"\n        [showSaveButton]=\"showSaveButton\"\n        [closeButtonText]=\"closeButtonText\"\n        [saveButtonText]=\"saveButtonText\"\n        [disabled]=\"disabled\"\n\n        (opened)=\"opened.emit()\"\n        (closed)=\"closed.emit()\"\n        (saved)=\"saved.emit($event)\"\n        (backdropClick)=\"backdropClick.emit($event)\"\n      >\n\n        <div class=\"storybook-modal-content\">\n\n          <label>\n            Profile Name\n          </label>\n\n          <input\n            type=\"text\"\n            placeholder=\"Enter a name for the selected profile(s)\"\n          >\n\n          <p>\n            This name will help you identify this profile.\n          </p>\n\n          <div class=\"storybook-content-area\">\n          </div>\n\n        </div>\n\n      </brb-modal>\n\n    `\n  })\n}"
+                },
+                {
+                    "name": "Large",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n\n  args: {\n\n    title: 'Large Modal',\n\n    description:\n      'A larger modal suitable for graphs, tables and detailed content.',\n\n    isOpen: true,\n\n    customClass: 'large-modal'\n  },\n\n  render: (args) => ({\n\n    props: args,\n\n    template: `\n\n      <brb-modal\n        [title]=\"title\"\n        [description]=\"description\"\n        [isOpen]=\"isOpen\"\n        [customClass]=\"customClass\"\n      >\n\n        <div\n          style=\"\n            min-height:300px;\n            display:flex;\n            align-items:center;\n            justify-content:center;\n          \"\n        >\n\n          Developer content goes here\n\n        </div>\n\n      </brb-modal>\n\n    `\n  })\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<Modal>",
+                    "defaultValue": "{\n\n  title: 'Components/Modal',\n\n  component: Modal,\n\n  tags: ['autodocs'],\n\n  argTypes: {\n\n    title: {\n      control: 'text',\n      description: 'Modal title.'\n    },\n\n    description: {\n      control: 'text',\n      description: 'Description displayed below the title.'\n    },\n\n    isOpen: {\n      control: 'boolean',\n      description: 'Controls whether the modal is visible.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer custom CSS class applied to the host.'\n    },\n\n    showCloseButton: {\n      control: 'boolean',\n      description: 'Shows or hides the top close button.'\n    },\n\n    closeOnBackdropClick: {\n      control: 'boolean',\n      description: 'Closes the modal when clicking outside the modal.'\n    },\n\n    closeOnEscape: {\n      control: 'boolean',\n      description: 'Closes the modal when Escape is pressed.'\n    },\n\n    showFooter: {\n      control: 'boolean',\n      description: 'Shows or hides the footer.'\n    },\n\n    showSaveButton: {\n      control: 'boolean',\n      description: 'Shows or hides the Save button.'\n    },\n\n    closeButtonText: {\n      control: 'text',\n      description: 'Text displayed on the close button.'\n    },\n\n    saveButtonText: {\n      control: 'text',\n      description: 'Text displayed on the save button.'\n    },\n\n    disabled: {\n      control: 'boolean',\n      description: 'Disables modal actions.'\n    },\n\n    opened: {\n      action: 'opened',\n      description: 'Emitted when the modal opens.'\n    },\n\n    closed: {\n      action: 'closed',\n      description: 'Emitted when the modal closes.'\n    },\n\n    saved: {\n      action: 'saved',\n      description: 'Emitted when Save is clicked.'\n    },\n\n    backdropClick: {\n      action: 'backdropClick',\n      description: 'Emitted when the backdrop is clicked.'\n    }\n  }\n}"
+                },
+                {
+                    "name": "Small",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n\n  args: {\n\n    title: 'Confirm Action',\n\n    description:\n      'Are you sure you want to continue?',\n\n    isOpen: true,\n\n    customClass: 'small-modal',\n\n    showFooter: true\n  }\n}"
+                }
+            ],
             "projects/balinaui-components/src/stories/button.stories.ts": [
                 {
                     "name": "Large",
@@ -6827,21 +7319,6 @@
                     "kind": 184
                 }
             ],
-            "projects/balinaui-components/src/lib/card/card.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<Card>",
-                    "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/balinaui-components/src/lib/button/button.stories.ts": [
                 {
                     "name": "Story",
@@ -6850,6 +7327,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<Button>",
                     "file": "projects/balinaui-components/src/lib/button/button.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/balinaui-components/src/lib/card/card.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<Card>",
+                    "file": "projects/balinaui-components/src/lib/card/card.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -6925,6 +7417,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<GraphCard>",
                     "file": "projects/balinaui-components/src/lib/graph-card/graph-card.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/balinaui-components/src/lib/modal/modal.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<Modal>",
+                    "file": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7680,6 +8187,65 @@
                 "name": "GraphCard",
                 "coveragePercent": 0,
                 "coverageCount": "0/8",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Large",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Small",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/modal/modal.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Modal",
+                "coveragePercent": 0,
+                "coverageCount": "0/24",
                 "status": "low"
             },
             {

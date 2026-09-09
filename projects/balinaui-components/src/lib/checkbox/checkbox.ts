@@ -13,6 +13,8 @@ export class Checkbox {
 
   @Input() label: string = ' ';
 
+  @Input() description: string = '';
+  
   @Input() checked: boolean = false;
 
   @Input() disabled: boolean = false;
