@@ -1,9 +1,11 @@
+
 name: Deploy Storybook
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -37,6 +39,11 @@ jobs:
 
       - name: Build Storybook
         run: npm run build-storybook
+
+      - name: Verify Storybook output
+        run: |
+          ls -la storybook-static
+          test -f storybook-static/index.html
 
       - name: Upload Storybook
         uses: actions/upload-pages-artifact@v4
