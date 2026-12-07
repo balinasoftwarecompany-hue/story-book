@@ -1,0 +1,48 @@
+@if (open) {
+  <div
+    class="modal-overlay"
+    (click)="onBackdropClick()"
+  >
+
+    <section
+      class="modal-container"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="ariaLabel"
+      (click)="onModalClick($event)"
+    >
+
+      <!-- HEADER -->
+      <header class="modal-header">
+
+        <div class="modal-header-content">
+          <ng-content select="[brb-modal-header]"></ng-content>
+        </div>
+
+        @if (showCloseButton) {
+          <button
+            type="button"
+            class="modal-close-button"
+            aria-label="Close dialog"
+            (click)="closeModal()"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        }
+
+      </header>
+
+      <!-- BODY -->
+      <main class="modal-body">
+        <ng-content select="[brb-modal-body]"></ng-content>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="modal-footer">
+        <ng-content select="[brb-modal-footer]"></ng-content>
+      </footer>
+
+    </section>
+
+  </div>
+}

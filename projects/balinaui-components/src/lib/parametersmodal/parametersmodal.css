@@ -1,0 +1,250 @@
+
+:host {
+  /* Modal dimensions */
+  --parameters-modal-width: 900px;
+  --parameters-modal-max-width: calc(100vw - 32px);
+  --parameters-modal-height: auto;
+  --parameters-modal-max-height: calc(100dvh - 32px);
+
+  /* Modal appearance */
+  --parameters-modal-background: #ffffff;
+  --parameters-modal-radius: 12px;
+  --parameters-modal-border: #e5e5e5;
+  --parameters-modal-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+
+  /* Overlay */
+  --parameters-modal-overlay: rgba(0, 0, 0, 0.45);
+  --parameters-modal-z-index: 1000;
+
+  /* Header */
+  --parameters-modal-header-padding: 20px 24px;
+  --parameters-modal-header-border: #eeeeee;
+
+  /* Body */
+  --parameters-modal-body-padding: 24px;
+
+  /* Footer */
+  --parameters-modal-footer-padding: 16px 24px;
+  --parameters-modal-footer-border: #eeeeee;
+
+  /* Close button */
+  --parameters-modal-close-color: #555555;
+  --parameters-modal-close-size: 28px;
+
+  display: block;
+}
+
+/* OVERLAY */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--parameters-modal-z-index);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  box-sizing: border-box;
+
+  background: var(--parameters-modal-overlay);
+
+  animation: overlayFadeIn 180ms ease;
+}
+
+/* MAIN CONTAINER */
+.modal-container {
+  display: flex;
+  flex-direction: column;
+
+  width: var(--parameters-modal-width);
+  max-width: var(--parameters-modal-max-width);
+
+  height: var(--parameters-modal-height);
+  max-height: var(--parameters-modal-max-height);
+
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--parameters-modal-background);
+
+  border: 1px solid var(--parameters-modal-border);
+  border-radius: var(--parameters-modal-radius);
+
+  box-shadow: var(--parameters-modal-shadow);
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  animation: modalSlideIn 180ms ease;
+}
+
+/* HEADER */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  flex: 0 0 auto;
+  min-width: 0;
+
+  padding: var(--parameters-modal-header-padding);
+
+  border-bottom: 1px solid var(--parameters-modal-header-border);
+
+  box-sizing: border-box;
+}
+
+.modal-header-content {
+  display: flex;
+  align-items: center;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* BODY */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--parameters-modal-body-padding);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+}
+
+/* FOOTER */
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 12px;
+
+  flex: 0 0 auto;
+
+  min-width: 0;
+
+  padding: var(--parameters-modal-footer-padding);
+
+  border-top: 1px solid var(--parameters-modal-footer-border);
+
+  box-sizing: border-box;
+}
+
+/* CLOSE BUTTON */
+.modal-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: var(--parameters-modal-close-size);
+  height: var(--parameters-modal-close-size);
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--parameters-modal-close-color);
+
+  font-size: 24px;
+  cursor: pointer;
+
+  border-radius: 6px;
+
+  transition: background 150ms ease;
+}
+
+.modal-close-button:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.modal-close-button:focus-visible {
+  outline: 2px solid #6b46a1;
+  outline-offset: 3px;
+}
+
+/* CONTENT SAFETY */
+.modal-header-content,
+.modal-body,
+.modal-footer {
+  overflow-wrap: anywhere;
+}
+
+.modal-body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ANIMATIONS */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  :host {
+    --parameters-modal-width: 100%;
+    --parameters-modal-max-width: 100%;
+    --parameters-modal-max-height: calc(100dvh - 24px);
+
+    --parameters-modal-header-padding: 16px;
+    --parameters-modal-body-padding: 16px;
+    --parameters-modal-footer-padding: 16px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 8px;
+  }
+
+  .modal-footer {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-container {
+    animation: none;
+  }
+}

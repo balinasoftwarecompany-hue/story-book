@@ -1,0 +1,134 @@
+:host {
+  /* Dimensions */
+  --toggle-width: 132px;
+  --toggle-height: 42px;
+
+  /* Colors */
+  --toggle-background: #ffffff;
+  --toggle-active-background: #68459a;
+  --toggle-text-color: #999999;
+  --toggle-active-text-color: #ffffff;
+
+  /* Border */
+  --toggle-border: 1px solid #bdb9c3;
+  --toggle-radius: 9px;
+
+  /* Typography */
+  --toggle-font-family: Arial, Helvetica, sans-serif;
+  --toggle-font-size: 14px;
+  --toggle-font-weight: 600;
+
+  /* Spacing */
+  --toggle-padding: 2px;
+
+  display: inline-flex;
+  width: var(--toggle-width);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--toggle-font-family);
+}
+
+.toggle-container {
+  display: flex;
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+  height: var(--toggle-height);
+
+  padding: var(--toggle-padding);
+
+  background: var(--toggle-background);
+  border: var(--toggle-border);
+  border-radius: var(--toggle-radius);
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.toggle-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 1 50%;
+  min-width: 0;
+
+  padding: 4px 8px;
+
+  appearance: none;
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--toggle-text-color);
+
+  font-family: var(--toggle-font-family);
+  font-size: var(--toggle-font-size);
+  font-weight: var(--toggle-font-weight);
+
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.toggle-option:first-child {
+  border-radius: calc(var(--toggle-radius) - 2px) 0 0
+    calc(var(--toggle-radius) - 2px);
+}
+
+.toggle-option:last-child {
+  border-radius: 0 calc(var(--toggle-radius) - 2px)
+    calc(var(--toggle-radius) - 2px) 0;
+}
+
+/* Selected option */
+.toggle-option.active {
+  background: var(--toggle-active-background);
+  color: var(--toggle-active-text-color);
+}
+
+/* Focus accessibility */
+.toggle-option:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--toggle-active-background);
+  outline-offset: -3px;
+}
+
+/* Disabled state */
+:host(.toggle-disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:host(.toggle-disabled) .toggle-container {
+  pointer-events: none;
+}
+
+.toggle-option:disabled {
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  :host {
+    --toggle-width: 100%;
+    --toggle-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-option {
+    transition: none;
+  }
+}

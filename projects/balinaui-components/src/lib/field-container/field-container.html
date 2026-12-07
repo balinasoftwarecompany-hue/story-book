@@ -1,0 +1,17 @@
+<fieldset
+  class="field-container"
+  [class.has-title]="hasTitle"
+  [attr.aria-label]="!hasTitle && ariaLabel ? ariaLabel : null"
+>
+
+  @if (hasTitle) {
+    <legend class="field-container-title">
+      {{ title }}
+    </legend>
+  }
+
+  <div class="field-container-content">
+    <ng-content></ng-content>
+  </div>
+
+</fieldset>

@@ -1,0 +1,118 @@
+
+:host {
+  /* Container dimensions */
+  --field-container-width: 100%;
+  --field-container-min-height: auto;
+
+  /* Container appearance */
+  --field-container-background: #faf9fc;
+  --field-container-border: 1px solid #dedbe3;
+  --field-container-radius: 12px;
+
+  /* Container spacing */
+  --field-container-padding: 20px;
+  --field-container-gap: 16px;
+
+  /* Title appearance */
+  --field-container-title-color: #333333;
+  --field-container-title-size: 16px;
+  --field-container-title-weight: 600;
+  --field-container-title-padding: 0 8px;
+
+  /* Content layout */
+  --field-container-content-gap: 16px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* MAIN CONTAINER */
+.field-container {
+  display: flex;
+  flex-direction: column;
+
+  width: var(--field-container-width);
+  min-height: var(--field-container-min-height);
+
+  min-width: 0;
+  margin: 0;
+
+  padding: var(--field-container-padding);
+
+  background: var(--field-container-background);
+  border: var(--field-container-border);
+  border-radius: var(--field-container-radius);
+
+  gap: var(--field-container-gap);
+
+  box-sizing: border-box;
+}
+
+/* TITLE */
+.field-container-title {
+  padding: var(--field-container-title-padding);
+
+  color: var(--field-container-title-color);
+
+  font-size: var(--field-container-title-size);
+  font-weight: var(--field-container-title-weight);
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* CONTENT AREA */
+.field-container-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--field-container-content-gap);
+
+  box-sizing: border-box;
+}
+
+/* Prevent oversized content from breaking the container */
+.field-container-content > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 768px) {
+  :host {
+    --field-container-padding: 16px;
+    --field-container-content-gap: 12px;
+  }
+
+  .field-container-content {
+    flex-wrap: wrap;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 480px) {
+  :host {
+    --field-container-padding: 12px;
+    --field-container-radius: 8px;
+  }
+
+  .field-container-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-container-content > * {
+    width: 100%;
+    max-width: 100%;
+  }
+}

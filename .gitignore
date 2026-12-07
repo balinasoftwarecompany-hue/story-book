@@ -93,3 +93,11 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 storybook-static/storybook-static/
+
+# Never commit SSH keys
+/github
+/github.pub
+
+# Never commit SSH keys
+/github
+/github.pub
