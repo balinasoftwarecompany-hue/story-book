@@ -1,0 +1,154 @@
+<brb-field-container
+  class="discrete-container"
+  [title]="title"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="discrete-layout"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="discrete-grid">
+      <!-- ROW 1: Discrete type, Inverted (Inv), Latch -->
+      <div class="discrete-field">
+        @if (discreteTypeLabel) {
+          <span class="discrete-label">
+            {{ discreteTypeLabel }}
+            @if (isDiscreteTypeRequired) {
+              <span class="discrete-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #discreteTypeDropdown
+          class="discrete-dropdown"
+          [class.control-invalid]="hasDiscreteTypeError"
+          [options]="discreteTypeOptions"
+          [value]="discreteType"
+          [placeholder]="discreteTypePlaceholder"
+          [searchable]="searchableDiscreteType"
+          [disabled]="disabled"
+          [attr.aria-required]="isDiscreteTypeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasDiscreteTypeError ? 'true' : null"
+          (valueChange)="onDiscreteTypeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedDiscreteTypeError) {
+          <span class="discrete-field-error" role="alert">
+            {{ displayedDiscreteTypeError }}
+          </span>
+        }
+      </div>
+
+      <div class="discrete-field">
+        @if (invertedLabel) {
+          <span class="discrete-label">{{ invertedLabel }}</span>
+        }
+        <brb-toggle
+          class="discrete-toggle"
+          [class.control-invalid]="hasInvertedError"
+          [value]="inverted"
+          [yesLabel]="yesLabel"
+          [noLabel]="noLabel"
+          [disabled]="disabled"
+          [ariaLabel]="invertedLabel"
+          [attr.aria-invalid]="hasInvertedError ? 'true' : null"
+          (valueChange)="onInvertedChange($event)"
+        ></brb-toggle>
+        @if (showErrors && displayedInvertedError) {
+          <span class="discrete-field-error" role="alert">
+            {{ displayedInvertedError }}
+          </span>
+        }
+      </div>
+
+      <div class="discrete-field">
+        @if (latchLabel) {
+          <span class="discrete-label">{{ latchLabel }}</span>
+        }
+        <brb-toggle
+          class="discrete-toggle"
+          [class.control-invalid]="hasLatchError"
+          [value]="latch"
+          [yesLabel]="yesLabel"
+          [noLabel]="noLabel"
+          [disabled]="disabled"
+          [ariaLabel]="latchLabel"
+          [attr.aria-invalid]="hasLatchError ? 'true' : null"
+          (valueChange)="onLatchChange($event)"
+        ></brb-toggle>
+        @if (showErrors && displayedLatchError) {
+          <span class="discrete-field-error" role="alert">
+            {{ displayedLatchError }}
+          </span>
+        }
+      </div>
+
+      <!-- ROW 2: One Value (OneVal), Zero Value (ZeroVal) -->
+      <div class="discrete-field">
+        @if (oneValueLabel) {
+          <span class="discrete-label">
+            {{ oneValueLabel }}
+            @if (isOneValueRequired) {
+              <span class="discrete-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="discrete-textbox"
+          [class.control-invalid]="hasOneValueError"
+          [value]="oneValue"
+          [placeholder]="oneValuePlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isOneValueRequired ? 'true' : null"
+          [attr.aria-invalid]="hasOneValueError ? 'true' : null"
+          (valueChange)="onOneValueChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedOneValueError) {
+          <span class="discrete-field-error" role="alert">
+            {{ displayedOneValueError }}
+          </span>
+        }
+      </div>
+
+      <div class="discrete-field">
+        @if (zeroValueLabel) {
+          <span class="discrete-label">
+            {{ zeroValueLabel }}
+            @if (isZeroValueRequired) {
+              <span class="discrete-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="discrete-textbox"
+          [class.control-invalid]="hasZeroValueError"
+          [value]="zeroValue"
+          [placeholder]="zeroValuePlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isZeroValueRequired ? 'true' : null"
+          [attr.aria-invalid]="hasZeroValueError ? 'true' : null"
+          (valueChange)="onZeroValueChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedZeroValueError) {
+          <span class="discrete-field-error" role="alert">
+            {{ displayedZeroValueError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="discrete-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="discrete-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

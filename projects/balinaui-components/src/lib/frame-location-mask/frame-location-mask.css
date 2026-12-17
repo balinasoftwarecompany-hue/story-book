@@ -1,0 +1,166 @@
+:host {
+  /* Container (dashed border matches design) */
+  --frame-location-mask-background: #faf9fc;
+  --frame-location-mask-border: 1px dashed #dedbe3;
+  --frame-location-mask-radius: 12px;
+  --frame-location-mask-padding: 18px 22px;
+  --frame-location-mask-gap: 24px;
+
+  /* Typography */
+  --frame-location-mask-font-family: Arial, Helvetica, sans-serif;
+  --frame-location-mask-label-color: #444444;
+  --frame-location-mask-label-size: 14px;
+  --frame-location-mask-label-weight: 700;
+  --frame-location-mask-helper-color: #777777;
+  --frame-location-mask-helper-size: 13px;
+
+  /* Controls */
+  --frame-location-mask-control-height: 44px;
+  --frame-location-mask-control-radius: 8px;
+  --frame-location-mask-control-border: 1px solid #bdb9c3;
+
+  /* Validation & Error */
+  --frame-location-mask-required-color: #dc2626;
+  --frame-location-mask-error-color: #dc2626;
+  --frame-location-mask-error-border: 1px solid #dc2626;
+  --frame-location-mask-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--frame-location-mask-font-family);
+}
+
+.frame-location-mask-container {
+  --field-container-background: var(--frame-location-mask-background);
+  --field-container-border: var(--frame-location-mask-border);
+  --field-container-radius: var(--frame-location-mask-radius);
+  --field-container-padding: var(--frame-location-mask-padding);
+  --field-container-title-weight: 700;
+}
+
+:host(.frame-location-mask-invalid) .frame-location-mask-container {
+  --field-container-border: 1px dashed var(--frame-location-mask-error-color);
+}
+
+.frame-location-mask-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.frame-location-mask-helper {
+  margin: 0;
+  color: var(--frame-location-mask-helper-color);
+  font-family: var(--frame-location-mask-font-family);
+  font-size: var(--frame-location-mask-helper-size);
+  line-height: 1.4;
+}
+
+.frame-location-mask-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 16px var(--frame-location-mask-gap);
+  box-sizing: border-box;
+}
+
+.frame-location-mask-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 240px;
+  min-width: 0;
+  gap: 8px;
+}
+
+.frame-location-mask-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--frame-location-mask-label-color);
+  font-family: var(--frame-location-mask-font-family);
+  font-size: var(--frame-location-mask-label-size);
+  font-weight: var(--frame-location-mask-label-weight);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.frame-location-mask-required {
+  color: var(--frame-location-mask-required-color);
+  font-weight: 700;
+}
+
+.frame-location-mask-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--frame-location-mask-control-height);
+  --textbox-radius: var(--frame-location-mask-control-radius);
+  --textbox-border: var(--frame-location-mask-control-border);
+  --textbox-font-family: var(--frame-location-mask-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.frame-location-mask-textbox.control-invalid {
+  --textbox-border: var(--frame-location-mask-error-border);
+  --textbox-border-hover: var(--frame-location-mask-error-color);
+  --textbox-border-focus: var(--frame-location-mask-error-color);
+}
+
+.frame-location-mask-field-error {
+  color: var(--frame-location-mask-error-color);
+  font-size: var(--frame-location-mask-error-size);
+  line-height: 1.35;
+}
+
+.frame-location-mask-overall-error {
+  margin: 0;
+  color: var(--frame-location-mask-error-color);
+  font-size: var(--frame-location-mask-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.frame-location-mask-extra:empty {
+  display: none;
+}
+
+:host(.frame-location-mask-disabled) {
+  opacity: 0.72;
+}
+
+:host(.frame-location-mask-readonly) .frame-location-mask-row {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    --frame-location-mask-padding: 16px;
+    --frame-location-mask-gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    --frame-location-mask-padding: 14px;
+    --frame-location-mask-radius: 10px;
+  }
+
+  .frame-location-mask-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .frame-location-mask-field {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}

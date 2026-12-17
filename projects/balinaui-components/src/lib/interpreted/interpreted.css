@@ -1,0 +1,181 @@
+:host {
+  /* Default card tokens */
+  --interpreted-background: #ffffff;
+  --interpreted-border: 1px solid #d9d9d9;
+  --interpreted-radius: 14px;
+  --interpreted-padding: 20px 24px;
+  --interpreted-gap: 14px;
+
+  /* Matched card tokens */
+  --interpreted-matched-background: #f5f2fa;
+  --interpreted-matched-border: 1px solid #68459a;
+  --interpreted-matched-code-color: #68459a;
+
+  /* Badge tokens */
+  --interpreted-badge-background: #68459a;
+  --interpreted-badge-color: #ffffff;
+  --interpreted-badge-radius: 14px;
+  --interpreted-badge-padding: 8px 18px;
+  --interpreted-badge-font-size: 13px;
+
+  /* Typography */
+  --interpreted-font-family: Arial, Helvetica, sans-serif;
+  --interpreted-code-color: #1f1f1f;
+  --interpreted-code-size: 20px;
+  --interpreted-code-weight: 700;
+  --interpreted-subtitle-color: #3d3d3d;
+  --interpreted-subtitle-size: 18px;
+  --interpreted-subtitle-weight: 400;
+  --interpreted-item-color: #3d3d3d;
+  --interpreted-item-size: 16px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--interpreted-font-family);
+}
+
+.interpreted-container {
+  --field-container-background: var(--interpreted-background);
+  --field-container-border: var(--interpreted-border);
+  --field-container-radius: var(--interpreted-radius);
+  --field-container-padding: var(--interpreted-padding);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+:host(.interpreted-matched) .interpreted-container {
+  --field-container-background: var(--interpreted-matched-background);
+  --field-container-border: var(--interpreted-matched-border);
+}
+
+.interpreted-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: var(--interpreted-gap);
+  box-sizing: border-box;
+}
+
+:host(.interpreted-clickable) .interpreted-card {
+  cursor: pointer;
+}
+
+.interpreted-card:focus-visible {
+  outline: 2px solid var(--interpreted-matched-code-color);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.interpreted-header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.interpreted-title-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.interpreted-code {
+  color: var(--interpreted-code-color);
+  font-size: var(--interpreted-code-size);
+  font-weight: var(--interpreted-code-weight);
+  line-height: 1.25;
+  transition: color 160ms ease;
+}
+
+:host(.interpreted-matched) .interpreted-code {
+  color: var(--interpreted-matched-code-color);
+}
+
+.interpreted-subtitle {
+  color: var(--interpreted-subtitle-color);
+  font-size: var(--interpreted-subtitle-size);
+  font-weight: var(--interpreted-subtitle-weight);
+  line-height: 1.3;
+}
+
+.interpreted-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--interpreted-badge-padding);
+  background: var(--interpreted-badge-background);
+  color: var(--interpreted-badge-color);
+  border-radius: var(--interpreted-badge-radius);
+  font-size: var(--interpreted-badge-font-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.interpreted-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.interpreted-item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--interpreted-item-color);
+  font-size: var(--interpreted-item-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.interpreted-item-label {
+  font-weight: 400;
+}
+
+.interpreted-item-value {
+  font-weight: 400;
+}
+
+.interpreted-extra:empty {
+  display: none;
+}
+
+:host(.interpreted-disabled) {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  :host {
+    --interpreted-padding: 16px;
+    --interpreted-code-size: 18px;
+    --interpreted-subtitle-size: 16px;
+    --interpreted-item-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interpreted-container,
+  .interpreted-code {
+    transition: none;
+  }
+}

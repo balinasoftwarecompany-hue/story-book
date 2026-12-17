@@ -1,0 +1,89 @@
+<brb-field-container
+  class="frame-location-mask-container"
+  [title]="title"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="frame-location-mask-layout"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    @if (showHelperText && hasHelperText) {
+      <p class="frame-location-mask-helper" role="status">
+        {{ helperText }}
+      </p>
+    }
+
+    <div class="frame-location-mask-row">
+      <!-- MASK LSB -->
+      <div class="frame-location-mask-field">
+        @if (maskLsbLabel) {
+          <span class="frame-location-mask-label">
+            {{ maskLsbLabel }}
+            @if (isMaskLsbRequired) {
+              <span class="frame-location-mask-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="frame-location-mask-textbox"
+          [class.control-invalid]="hasMaskLsbError"
+          [type]="inputType"
+          [value]="maskLsb"
+          [placeholder]="maskLsbPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isMaskLsbRequired ? 'true' : null"
+          [attr.aria-invalid]="hasMaskLsbError ? 'true' : null"
+          (valueChange)="onMaskLsbChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedMaskLsbError) {
+          <span class="frame-location-mask-field-error" role="alert">
+            {{ displayedMaskLsbError }}
+          </span>
+        }
+      </div>
+
+      <!-- MASK MSB -->
+      <div class="frame-location-mask-field">
+        @if (maskMsbLabel) {
+          <span class="frame-location-mask-label">
+            {{ maskMsbLabel }}
+            @if (isMaskMsbRequired) {
+              <span class="frame-location-mask-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="frame-location-mask-textbox"
+          [class.control-invalid]="hasMaskMsbError"
+          [type]="inputType"
+          [value]="maskMsb"
+          [placeholder]="maskMsbPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isMaskMsbRequired ? 'true' : null"
+          [attr.aria-invalid]="hasMaskMsbError ? 'true' : null"
+          (valueChange)="onMaskMsbChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedMaskMsbError) {
+          <span class="frame-location-mask-field-error" role="alert">
+            {{ displayedMaskMsbError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="frame-location-mask-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="frame-location-mask-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

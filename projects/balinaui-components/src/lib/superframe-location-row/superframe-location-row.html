@@ -1,0 +1,197 @@
+@if (showContainer) {
+  <brb-field-container
+    class="superframe-location-container"
+    [title]="title"
+    [ariaLabel]="ariaLabel"
+  >
+    <ng-container *ngTemplateOutlet="rowContent"></ng-container>
+  </brb-field-container>
+} @else {
+  <ng-container *ngTemplateOutlet="rowContent"></ng-container>
+}
+
+<ng-template #rowContent>
+  <div
+    class="superframe-location-layout"
+    [attr.aria-label]="!showContainer && ariaLabel ? ariaLabel : null"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="superframe-location-row">
+      <!-- SUPERFRAME COUNTER -->
+      <div class="superframe-location-field field-compact">
+        @if (superframeCounterLabel) {
+          <span class="superframe-location-label">
+            {{ superframeCounterLabel }}
+            @if (isSuperframeCounterRequired) {
+              <span class="superframe-location-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #superframeCounterDropdown
+          class="superframe-location-dropdown"
+          [class.control-invalid]="hasSuperframeCounterError"
+          [options]="superframeCounterOptions"
+          [value]="superframeCounter"
+          [placeholder]="superframeCounterPlaceholder"
+          [searchable]="searchableSuperframeCounter"
+          [disabled]="disabled"
+          [attr.aria-required]="isSuperframeCounterRequired ? 'true' : null"
+          [attr.aria-invalid]="hasSuperframeCounterError ? 'true' : null"
+          (valueChange)="onSuperframeCounterChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedSuperframeCounterError) {
+          <span class="superframe-location-field-error" role="alert">
+            {{ displayedSuperframeCounterError }}
+          </span>
+        }
+      </div>
+
+      <!-- LOCATION -->
+      <div class="superframe-location-field field-compact">
+        @if (locationLabel) {
+          <span class="superframe-location-label">{{ locationLabel }}</span>
+        }
+        <brb-text-box
+          class="superframe-location-textbox textbox-centered"
+          [value]="location"
+          [placeholder]="locationPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly || locationReadonly"
+          (valueChange)="onLocationChange($event)"
+        ></brb-text-box>
+      </div>
+
+      <!-- WORD -->
+      <div class="superframe-location-field field-grow">
+        @if (wordLabel) {
+          <span class="superframe-location-label">
+            {{ wordLabel }}
+            @if (isWordRequired) {
+              <span class="superframe-location-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="superframe-location-textbox"
+          [class.control-invalid]="hasWordError"
+          [value]="word"
+          [placeholder]="wordPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isWordRequired ? 'true' : null"
+          [attr.aria-invalid]="hasWordError ? 'true' : null"
+          (valueChange)="onWordChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedWordError) {
+          <span class="superframe-location-field-error" role="alert">
+            {{ displayedWordError }}
+          </span>
+        }
+      </div>
+
+      <!-- SUBFRAME -->
+      <div class="superframe-location-field field-grow">
+        @if (subframeLabel) {
+          <span class="superframe-location-label">
+            {{ subframeLabel }}
+            @if (isSubframeRequired) {
+              <span class="superframe-location-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #subframeDropdown
+          class="superframe-location-dropdown"
+          [class.control-invalid]="hasSubframeError"
+          [options]="subframeOptions"
+          [value]="subframe"
+          [placeholder]="subframePlaceholder"
+          [searchable]="searchableSubframe"
+          [disabled]="disabled"
+          [attr.aria-required]="isSubframeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasSubframeError ? 'true' : null"
+          (valueChange)="onSubframeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedSubframeError) {
+          <span class="superframe-location-field-error" role="alert">
+            {{ displayedSubframeError }}
+          </span>
+        }
+      </div>
+
+      <!-- START BIT -->
+      <div class="superframe-location-field field-grow">
+        @if (startBitLabel) {
+          <span class="superframe-location-label">
+            {{ startBitLabel }}
+            @if (isStartBitRequired) {
+              <span class="superframe-location-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #startBitDropdown
+          class="superframe-location-dropdown"
+          [class.control-invalid]="hasStartBitError"
+          [options]="startBitOptions"
+          [value]="startBit"
+          [placeholder]="startBitPlaceholder"
+          [searchable]="searchableStartBit"
+          [disabled]="disabled"
+          [attr.aria-required]="isStartBitRequired ? 'true' : null"
+          [attr.aria-invalid]="hasStartBitError ? 'true' : null"
+          (valueChange)="onStartBitChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedStartBitError) {
+          <span class="superframe-location-field-error" role="alert">
+            {{ displayedStartBitError }}
+          </span>
+        }
+      </div>
+
+      <!-- END BIT -->
+      <div class="superframe-location-field field-grow">
+        @if (endBitLabel) {
+          <span class="superframe-location-label">
+            {{ endBitLabel }}
+            @if (isEndBitRequired) {
+              <span class="superframe-location-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #endBitDropdown
+          class="superframe-location-dropdown"
+          [class.control-invalid]="hasEndBitError"
+          [options]="endBitOptions"
+          [value]="endBit"
+          [placeholder]="endBitPlaceholder"
+          [searchable]="searchableEndBit"
+          [disabled]="disabled"
+          [attr.aria-required]="isEndBitRequired ? 'true' : null"
+          [attr.aria-invalid]="hasEndBitError ? 'true' : null"
+          (valueChange)="onEndBitChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedEndBitError) {
+          <span class="superframe-location-field-error" role="alert">
+            {{ displayedEndBitError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="superframe-location-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="superframe-location-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</ng-template>

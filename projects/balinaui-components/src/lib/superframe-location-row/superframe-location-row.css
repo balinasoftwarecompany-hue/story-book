@@ -1,0 +1,192 @@
+:host {
+  /* Container */
+  --superframe-location-background: #faf9fc;
+  --superframe-location-border: 1px solid #dedbe3;
+  --superframe-location-radius: 12px;
+  --superframe-location-padding: 18px 22px;
+  --superframe-location-gap: 14px;
+
+  /* Typography */
+  --superframe-location-font-family: Arial, Helvetica, sans-serif;
+  --superframe-location-label-color: #444444;
+  --superframe-location-label-size: 14px;
+  --superframe-location-label-weight: 700;
+
+  /* Controls */
+  --superframe-location-control-height: 44px;
+  --superframe-location-control-radius: 8px;
+  --superframe-location-control-border: 1px solid #bdb9c3;
+  --superframe-location-compact-width: 112px;
+
+  /* Validation & Error */
+  --superframe-location-required-color: #dc2626;
+  --superframe-location-error-color: #dc2626;
+  --superframe-location-error-border: 1px solid #dc2626;
+  --superframe-location-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--superframe-location-font-family);
+}
+
+.superframe-location-container {
+  --field-container-background: var(--superframe-location-background);
+  --field-container-border: var(--superframe-location-border);
+  --field-container-radius: var(--superframe-location-radius);
+  --field-container-padding: var(--superframe-location-padding);
+  --field-container-title-weight: 700;
+}
+
+:host(.superframe-location-invalid) .superframe-location-container {
+  --field-container-border: var(--superframe-location-error-border);
+}
+
+.superframe-location-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.superframe-location-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: var(--superframe-location-gap);
+  box-sizing: border-box;
+}
+
+.superframe-location-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-compact {
+  flex: 0 1 var(--superframe-location-compact-width);
+  min-width: 96px;
+}
+
+.field-grow {
+  flex: 1 1 135px;
+  min-width: 120px;
+}
+
+.superframe-location-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--superframe-location-label-color);
+  font-family: var(--superframe-location-font-family);
+  font-size: var(--superframe-location-label-size);
+  font-weight: var(--superframe-location-label-weight);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.superframe-location-required {
+  color: var(--superframe-location-required-color);
+  font-weight: 700;
+}
+
+.superframe-location-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--superframe-location-control-height);
+  --textbox-radius: var(--superframe-location-control-radius);
+  --textbox-border: var(--superframe-location-control-border);
+  --textbox-font-family: var(--superframe-location-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.textbox-centered ::ng-deep .text-box-input {
+  text-align: center;
+  font-weight: 700;
+}
+
+.superframe-location-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--superframe-location-control-height);
+  --dropdown-radius: var(--superframe-location-control-radius);
+  --dropdown-border: var(--superframe-location-control-border);
+  --dropdown-font-family: var(--superframe-location-font-family);
+  width: 100%;
+}
+
+.superframe-location-textbox.control-invalid {
+  --textbox-border: var(--superframe-location-error-border);
+  --textbox-border-hover: var(--superframe-location-error-color);
+  --textbox-border-focus: var(--superframe-location-error-color);
+}
+
+.superframe-location-dropdown.control-invalid {
+  --dropdown-border: var(--superframe-location-error-border);
+  --dropdown-border-hover: var(--superframe-location-error-color);
+  --dropdown-border-focus: var(--superframe-location-error-color);
+}
+
+.superframe-location-field-error {
+  color: var(--superframe-location-error-color);
+  font-size: var(--superframe-location-error-size);
+  line-height: 1.35;
+}
+
+.superframe-location-overall-error {
+  margin: 0;
+  color: var(--superframe-location-error-color);
+  font-size: var(--superframe-location-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.superframe-location-extra:empty {
+  display: none;
+}
+
+:host(.superframe-location-disabled) {
+  opacity: 0.72;
+}
+
+:host(.superframe-location-readonly) .superframe-location-row {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    --superframe-location-padding: 16px;
+  }
+
+  .field-compact,
+  .field-grow {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    --superframe-location-padding: 14px;
+    --superframe-location-radius: 10px;
+  }
+
+  .superframe-location-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-compact,
+  .field-grow {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}

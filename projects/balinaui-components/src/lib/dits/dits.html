@@ -1,0 +1,132 @@
+<brb-field-container
+  class="dits-container"
+  [title]="title"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="dits-layout"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="dits-grid">
+      <!-- ROW 1: DITS type, Sign, Resolution -->
+      <div class="dits-field">
+        @if (ditsTypeLabel) {
+          <span class="dits-label">
+            {{ ditsTypeLabel }}
+            @if (isDitsTypeRequired) {
+              <span class="dits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #ditsTypeDropdown
+          class="dits-dropdown"
+          [class.control-invalid]="hasDitsTypeError"
+          [options]="ditsTypeOptions"
+          [value]="ditsType"
+          [placeholder]="ditsTypePlaceholder"
+          [searchable]="searchableDitsType"
+          [disabled]="disabled"
+          [attr.aria-required]="isDitsTypeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasDitsTypeError ? 'true' : null"
+          (valueChange)="onDitsTypeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedDitsTypeError) {
+          <span class="dits-field-error" role="alert">
+            {{ displayedDitsTypeError }}
+          </span>
+        }
+      </div>
+
+      <div class="dits-field">
+        @if (signLabel) {
+          <span class="dits-label">{{ signLabel }}</span>
+        }
+        <brb-toggle
+          class="dits-toggle"
+          [class.control-invalid]="hasSignError"
+          [value]="sign"
+          [yesLabel]="yesLabel"
+          [noLabel]="noLabel"
+          [disabled]="disabled"
+          [ariaLabel]="signLabel"
+          [attr.aria-invalid]="hasSignError ? 'true' : null"
+          (valueChange)="onSignChange($event)"
+        ></brb-toggle>
+        @if (showErrors && displayedSignError) {
+          <span class="dits-field-error" role="alert">
+            {{ displayedSignError }}
+          </span>
+        }
+      </div>
+
+      <div class="dits-field">
+        @if (resolutionLabel) {
+          <span class="dits-label">
+            {{ resolutionLabel }}
+            @if (isResolutionRequired) {
+              <span class="dits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="dits-textbox"
+          [class.control-invalid]="hasResolutionError"
+          [value]="resolution"
+          [placeholder]="resolutionPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isResolutionRequired ? 'true' : null"
+          [attr.aria-invalid]="hasResolutionError ? 'true' : null"
+          (valueChange)="onResolutionChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedResolutionError) {
+          <span class="dits-field-error" role="alert">
+            {{ displayedResolutionError }}
+          </span>
+        }
+      </div>
+
+      <!-- ROW 2: Length -->
+      <div class="dits-field">
+        @if (lengthLabel) {
+          <span class="dits-label">
+            {{ lengthLabel }}
+            @if (isLengthRequired) {
+              <span class="dits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="dits-textbox"
+          [class.control-invalid]="hasLengthError"
+          [value]="length"
+          [placeholder]="lengthPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isLengthRequired ? 'true' : null"
+          [attr.aria-invalid]="hasLengthError ? 'true' : null"
+          (valueChange)="onLengthChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedLengthError) {
+          <span class="dits-field-error" role="alert">
+            {{ displayedLengthError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="dits-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="dits-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

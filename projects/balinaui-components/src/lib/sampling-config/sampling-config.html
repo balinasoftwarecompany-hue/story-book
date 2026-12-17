@@ -1,0 +1,141 @@
+<brb-field-container
+  class="sampling-config-container"
+  [title]="title"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="sampling-config-layout"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <!-- CONTROLS ROW -->
+    <div class="sampling-config-row">
+      <!-- DROPDOWN FIELDS GROUP -->
+      <div class="sampling-config-fields">
+        <!-- SAMPLE PER SECOND -->
+        @if (showSamplePerSecond) {
+          <div
+            class="sampling-config-field"
+            [class.field-invalid]="hasSamplePerSecondError"
+          >
+            @if (samplePerSecondLabel) {
+              <span class="sampling-config-label" id="sample-per-second-label">
+                {{ samplePerSecondLabel }}
+                @if (isSamplePerSecondRequired) {
+                  <span class="sampling-config-required" aria-hidden="true">*</span>
+                }
+              </span>
+            }
+
+            <brb-dropdown
+              #samplePerSecondDropdown
+              class="sampling-config-dropdown"
+              [class.dropdown-invalid]="hasSamplePerSecondError"
+              [options]="samplePerSecondDropdownOptions"
+              [value]="samplePerSecondValue"
+              [placeholder]="samplePerSecondPlaceholder"
+              [searchable]="searchableSamplePerSecond"
+              [disabled]="disabled"
+              [attr.aria-required]="isSamplePerSecondRequired ? 'true' : null"
+              [attr.aria-invalid]="hasSamplePerSecondError ? 'true' : null"
+              (valueChange)="onSamplePerSecondChange($event)"
+            ></brb-dropdown>
+
+            @if (showErrors && displayedSamplePerSecondError) {
+              <span class="sampling-config-field-error" role="alert">
+                {{ displayedSamplePerSecondError }}
+              </span>
+            }
+          </div>
+        }
+
+        <!-- WORD PER SAMPLE -->
+        <div
+          class="sampling-config-field"
+          [class.field-invalid]="hasWordPerSampleError"
+        >
+          @if (wordPerSampleLabel) {
+            <span class="sampling-config-label" id="word-per-sample-label">
+              {{ wordPerSampleLabel }}
+              @if (isWordPerSampleRequired) {
+                <span class="sampling-config-required" aria-hidden="true">*</span>
+              }
+            </span>
+          }
+
+          <brb-dropdown
+            #wordPerSampleDropdown
+            class="sampling-config-dropdown"
+            [class.dropdown-invalid]="hasWordPerSampleError"
+            [options]="wordPerSampleDropdownOptions"
+            [value]="wordPerSampleValue"
+            [placeholder]="wordPerSamplePlaceholder"
+            [searchable]="searchableWordPerSample"
+            [disabled]="disabled"
+            [attr.aria-required]="isWordPerSampleRequired ? 'true' : null"
+            [attr.aria-invalid]="hasWordPerSampleError ? 'true' : null"
+            (valueChange)="onWordPerSampleChange($event)"
+          ></brb-dropdown>
+
+          @if (showErrors && displayedWordPerSampleError) {
+            <span class="sampling-config-field-error" role="alert">
+              {{ displayedWordPerSampleError }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- OVERLAP BITS TOGGLE GROUP -->
+      <div
+        class="sampling-config-overlap"
+        [class.field-invalid]="hasOverlapBitsError"
+      >
+        @if (overlapLabel) {
+          <span class="sampling-config-label sampling-config-overlap-label">
+            {{ overlapLabel }}
+          </span>
+        }
+
+        <brb-toggle
+          class="sampling-config-toggle"
+          [class.toggle-invalid]="hasOverlapBitsError"
+          [value]="effectiveOverlapBits"
+          [yesLabel]="yesLabel"
+          [noLabel]="noLabel"
+          [disabled]="isOverlapDisabled"
+          [ariaLabel]="overlapLabel"
+          [attr.aria-invalid]="hasOverlapBitsError ? 'true' : null"
+          (valueChange)="onOverlapBitsChange($event)"
+        ></brb-toggle>
+
+        @if (showErrors && displayedOverlapBitsError) {
+          <span
+            class="sampling-config-field-error sampling-config-overlap-error"
+            role="alert"
+          >
+            {{ displayedOverlapBitsError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- HELPER MESSAGE -->
+    @if (showHelperText && !isOverlapAvailable && hasHelperText) {
+      <p class="sampling-config-helper" role="status" aria-live="polite">
+        {{ overlapHelperText }}
+      </p>
+    }
+
+    <!-- OVERALL ERROR MESSAGE -->
+    @if (showErrors && displayedOverallError) {
+      <p class="sampling-config-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="sampling-config-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

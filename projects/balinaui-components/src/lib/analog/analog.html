@@ -1,0 +1,228 @@
+<brb-field-container
+  class="analog-container"
+  [title]="title"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="analog-layout"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="analog-grid">
+      <!-- ROW 1: Analog type, MinCnt, Break Point -->
+      <div class="analog-field">
+        @if (analogTypeLabel) {
+          <span class="analog-label">
+            {{ analogTypeLabel }}
+            @if (isAnalogTypeRequired) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #analogTypeDropdown
+          class="analog-dropdown"
+          [class.control-invalid]="hasAnalogTypeError"
+          [options]="analogTypeOptions"
+          [value]="analogType"
+          [placeholder]="analogTypePlaceholder"
+          [searchable]="searchableAnalogType"
+          [disabled]="disabled"
+          [attr.aria-required]="isAnalogTypeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasAnalogTypeError ? 'true' : null"
+          (valueChange)="onAnalogTypeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedAnalogTypeError) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedAnalogTypeError }}
+          </span>
+        }
+      </div>
+
+      <div class="analog-field">
+        @if (minCntLabel) {
+          <span class="analog-label">
+            {{ minCntLabel }}
+            @if (isMinCntRequired) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="analog-textbox"
+          [class.control-invalid]="hasMinCntError"
+          [value]="minCnt"
+          [placeholder]="minCntPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isMinCntRequired ? 'true' : null"
+          [attr.aria-invalid]="hasMinCntError ? 'true' : null"
+          (valueChange)="onMinCntChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedMinCntError) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedMinCntError }}
+          </span>
+        }
+      </div>
+
+      <div class="analog-field">
+        @if (breakPointLabel) {
+          <span class="analog-label">
+            {{ breakPointLabel }}
+            @if (isBreakPointRequired) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #breakPointDropdown
+          class="analog-dropdown"
+          [class.control-invalid]="hasBreakPointError"
+          [options]="breakPointOptions"
+          [value]="breakPoint"
+          [placeholder]="breakPointPlaceholder"
+          [searchable]="searchableBreakPoint"
+          [disabled]="disabled"
+          [attr.aria-required]="isBreakPointRequired ? 'true' : null"
+          [attr.aria-invalid]="hasBreakPointError ? 'true' : null"
+          (valueChange)="onBreakPointChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedBreakPointError) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedBreakPointError }}
+          </span>
+        }
+      </div>
+
+      <!-- ROW 2: Arg 1, MaxCnt, Arg 3 -->
+      <div class="analog-field">
+        @if (arg1Label) {
+          <span class="analog-label">
+            {{ arg1Label }}
+            @if (isArg1Required) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="analog-textbox"
+          [class.control-invalid]="hasArg1Error"
+          [value]="arg1"
+          [placeholder]="arg1Placeholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isArg1Required ? 'true' : null"
+          [attr.aria-invalid]="hasArg1Error ? 'true' : null"
+          (valueChange)="onArg1Change($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedArg1Error) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedArg1Error }}
+          </span>
+        }
+      </div>
+
+      <div class="analog-field">
+        @if (maxCntLabel) {
+          <span class="analog-label">
+            {{ maxCntLabel }}
+            @if (isMaxCntRequired) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="analog-textbox"
+          [class.control-invalid]="hasMaxCntError"
+          [value]="maxCnt"
+          [placeholder]="maxCntPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isMaxCntRequired ? 'true' : null"
+          [attr.aria-invalid]="hasMaxCntError ? 'true' : null"
+          (valueChange)="onMaxCntChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedMaxCntError) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedMaxCntError }}
+          </span>
+        }
+      </div>
+
+      <div class="analog-field">
+        @if (arg3Label) {
+          <span class="analog-label">
+            {{ arg3Label }}
+            @if (isArg3Required) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="analog-textbox"
+          [class.control-invalid]="hasArg3Error"
+          [value]="arg3"
+          [placeholder]="arg3Placeholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isArg3Required ? 'true' : null"
+          [attr.aria-invalid]="hasArg3Error ? 'true' : null"
+          (valueChange)="onArg3Change($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedArg3Error) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedArg3Error }}
+          </span>
+        }
+      </div>
+
+      <!-- ROW 3: Arg 2 -->
+      <div class="analog-field">
+        @if (arg2Label) {
+          <span class="analog-label">
+            {{ arg2Label }}
+            @if (isArg2Required) {
+              <span class="analog-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="analog-textbox"
+          [class.control-invalid]="hasArg2Error"
+          [value]="arg2"
+          [placeholder]="arg2Placeholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isArg2Required ? 'true' : null"
+          [attr.aria-invalid]="hasArg2Error ? 'true' : null"
+          (valueChange)="onArg2Change($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedArg2Error) {
+          <span class="analog-field-error" role="alert">
+            {{ displayedArg2Error }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- HELPER TEXT -->
+    @if (showHelperText && hasHelperText) {
+      <p class="analog-helper" role="status">
+        {{ helperText }}
+      </p>
+    }
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="analog-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="analog-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

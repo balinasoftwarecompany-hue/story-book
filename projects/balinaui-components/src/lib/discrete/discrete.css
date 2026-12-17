@@ -1,0 +1,185 @@
+:host {
+  /* Container */
+  --discrete-background: #faf9fc;
+  --discrete-border: 1px solid #dedbe3;
+  --discrete-radius: 12px;
+  --discrete-padding: 20px 24px;
+  --discrete-row-gap: 18px;
+  --discrete-col-gap: 28px;
+
+  /* Typography */
+  --discrete-font-family: Arial, Helvetica, sans-serif;
+  --discrete-label-color: #444444;
+  --discrete-label-size: 14px;
+  --discrete-label-weight: 700;
+
+  /* Controls */
+  --discrete-control-height: 44px;
+  --discrete-control-radius: 8px;
+  --discrete-control-border: 1px solid #bdb9c3;
+  --discrete-toggle-width: 108px;
+  --discrete-toggle-height: 36px;
+  --discrete-toggle-radius: 7px;
+  --discrete-toggle-font-size: 13px;
+
+  /* Validation & Error */
+  --discrete-required-color: #dc2626;
+  --discrete-error-color: #dc2626;
+  --discrete-error-border: 1px solid #dc2626;
+  --discrete-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--discrete-font-family);
+}
+
+.discrete-container {
+  --field-container-background: var(--discrete-background);
+  --field-container-border: var(--discrete-border);
+  --field-container-radius: var(--discrete-radius);
+  --field-container-padding: var(--discrete-padding);
+}
+
+:host(.discrete-invalid) .discrete-container {
+  --field-container-border: var(--discrete-error-border);
+}
+
+.discrete-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.discrete-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--discrete-row-gap) var(--discrete-col-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.discrete-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.discrete-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--discrete-label-color);
+  font-family: var(--discrete-font-family);
+  font-size: var(--discrete-label-size);
+  font-weight: var(--discrete-label-weight);
+  line-height: 1.3;
+}
+
+.discrete-required {
+  color: var(--discrete-required-color);
+  font-weight: 700;
+}
+
+.discrete-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--discrete-control-height);
+  --textbox-radius: var(--discrete-control-radius);
+  --textbox-border: var(--discrete-control-border);
+  --textbox-font-family: var(--discrete-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.discrete-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--discrete-control-height);
+  --dropdown-radius: var(--discrete-control-radius);
+  --dropdown-border: var(--discrete-control-border);
+  --dropdown-font-family: var(--discrete-font-family);
+  width: 100%;
+}
+
+.discrete-toggle {
+  --toggle-width: var(--discrete-toggle-width);
+  --toggle-height: var(--discrete-toggle-height);
+  --toggle-radius: var(--discrete-toggle-radius);
+  --toggle-font-family: var(--discrete-font-family);
+  --toggle-font-size: var(--discrete-toggle-font-size);
+}
+
+.discrete-textbox.control-invalid {
+  --textbox-border: var(--discrete-error-border);
+  --textbox-border-hover: var(--discrete-error-color);
+  --textbox-border-focus: var(--discrete-error-color);
+}
+
+.discrete-dropdown.control-invalid {
+  --dropdown-border: var(--discrete-error-border);
+  --dropdown-border-hover: var(--discrete-error-color);
+  --dropdown-border-focus: var(--discrete-error-color);
+}
+
+.discrete-toggle.control-invalid {
+  --toggle-border: var(--discrete-error-border);
+}
+
+.discrete-field-error {
+  color: var(--discrete-error-color);
+  font-size: var(--discrete-error-size);
+  line-height: 1.35;
+}
+
+.discrete-overall-error {
+  margin: 0;
+  color: var(--discrete-error-color);
+  font-size: var(--discrete-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.discrete-extra:empty {
+  display: none;
+}
+
+:host(.discrete-disabled) {
+  opacity: 0.72;
+}
+
+:host(.discrete-readonly) .discrete-grid {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    --discrete-padding: 16px;
+    --discrete-col-gap: 18px;
+  }
+
+  .discrete-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    --discrete-padding: 14px;
+    --discrete-radius: 10px;
+  }
+
+  .discrete-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discrete-toggle {
+    --toggle-width: 100%;
+    width: 100%;
+  }
+}

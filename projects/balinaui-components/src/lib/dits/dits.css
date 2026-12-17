@@ -1,0 +1,185 @@
+:host {
+  /* Container */
+  --dits-background: #faf9fc;
+  --dits-border: 1px solid #dedbe3;
+  --dits-radius: 12px;
+  --dits-padding: 20px 24px;
+  --dits-row-gap: 18px;
+  --dits-col-gap: 28px;
+
+  /* Typography */
+  --dits-font-family: Arial, Helvetica, sans-serif;
+  --dits-label-color: #444444;
+  --dits-label-size: 14px;
+  --dits-label-weight: 700;
+
+  /* Controls */
+  --dits-control-height: 44px;
+  --dits-control-radius: 8px;
+  --dits-control-border: 1px solid #bdb9c3;
+  --dits-toggle-width: 108px;
+  --dits-toggle-height: 36px;
+  --dits-toggle-radius: 7px;
+  --dits-toggle-font-size: 13px;
+
+  /* Validation & Error */
+  --dits-required-color: #dc2626;
+  --dits-error-color: #dc2626;
+  --dits-error-border: 1px solid #dc2626;
+  --dits-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--dits-font-family);
+}
+
+.dits-container {
+  --field-container-background: var(--dits-background);
+  --field-container-border: var(--dits-border);
+  --field-container-radius: var(--dits-radius);
+  --field-container-padding: var(--dits-padding);
+}
+
+:host(.dits-invalid) .dits-container {
+  --field-container-border: var(--dits-error-border);
+}
+
+.dits-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.dits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dits-row-gap) var(--dits-col-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dits-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dits-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--dits-label-color);
+  font-family: var(--dits-font-family);
+  font-size: var(--dits-label-size);
+  font-weight: var(--dits-label-weight);
+  line-height: 1.3;
+}
+
+.dits-required {
+  color: var(--dits-required-color);
+  font-weight: 700;
+}
+
+.dits-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--dits-control-height);
+  --textbox-radius: var(--dits-control-radius);
+  --textbox-border: var(--dits-control-border);
+  --textbox-font-family: var(--dits-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.dits-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--dits-control-height);
+  --dropdown-radius: var(--dits-control-radius);
+  --dropdown-border: var(--dits-control-border);
+  --dropdown-font-family: var(--dits-font-family);
+  width: 100%;
+}
+
+.dits-toggle {
+  --toggle-width: var(--dits-toggle-width);
+  --toggle-height: var(--dits-toggle-height);
+  --toggle-radius: var(--dits-toggle-radius);
+  --toggle-font-family: var(--dits-font-family);
+  --toggle-font-size: var(--dits-toggle-font-size);
+}
+
+.dits-textbox.control-invalid {
+  --textbox-border: var(--dits-error-border);
+  --textbox-border-hover: var(--dits-error-color);
+  --textbox-border-focus: var(--dits-error-color);
+}
+
+.dits-dropdown.control-invalid {
+  --dropdown-border: var(--dits-error-border);
+  --dropdown-border-hover: var(--dits-error-color);
+  --dropdown-border-focus: var(--dits-error-color);
+}
+
+.dits-toggle.control-invalid {
+  --toggle-border: var(--dits-error-border);
+}
+
+.dits-field-error {
+  color: var(--dits-error-color);
+  font-size: var(--dits-error-size);
+  line-height: 1.35;
+}
+
+.dits-overall-error {
+  margin: 0;
+  color: var(--dits-error-color);
+  font-size: var(--dits-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dits-extra:empty {
+  display: none;
+}
+
+:host(.dits-disabled) {
+  opacity: 0.72;
+}
+
+:host(.dits-readonly) .dits-grid {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    --dits-padding: 16px;
+    --dits-col-gap: 18px;
+  }
+
+  .dits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    --dits-padding: 14px;
+    --dits-radius: 10px;
+  }
+
+  .dits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dits-toggle {
+    --toggle-width: 100%;
+    width: 100%;
+  }
+}

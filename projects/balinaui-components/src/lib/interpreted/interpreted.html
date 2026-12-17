@@ -1,0 +1,49 @@
+<brb-field-container
+  class="interpreted-container"
+  [ariaLabel]="ariaLabel"
+>
+  <div
+    class="interpreted-card"
+    [attr.role]="clickable ? 'button' : null"
+    [attr.tabindex]="clickable && !disabled ? 0 : null"
+    [attr.aria-pressed]="clickable ? matched : null"
+    [attr.aria-disabled]="disabled ? 'true' : null"
+    (click)="onCardClick($event)"
+    (keydown)="onCardKeydown($event)"
+  >
+    <!-- HEADER -->
+    @if (hasHeader) {
+      <header class="interpreted-header">
+        <div class="interpreted-title-group">
+          @if (code) {
+            <span class="interpreted-code">{{ code }}</span>
+          }
+          @if (subtitle) {
+            <span class="interpreted-subtitle">{{ subtitle }}</span>
+          }
+        </div>
+
+        @if (showMatchBadge) {
+          <span class="interpreted-badge">{{ matchBadgeLabel }}</span>
+        }
+      </header>
+    }
+
+    <!-- DETAIL ITEMS -->
+    @if (items.length > 0) {
+      <ul class="interpreted-list">
+        @for (item of items; track item.label + '-' + $index) {
+          <li class="interpreted-item">
+            <span class="interpreted-item-label">{{ item.label }}:</span>
+            <span class="interpreted-item-value">{{ item.value }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="interpreted-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</brb-field-container>

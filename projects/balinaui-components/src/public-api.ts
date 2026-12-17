@@ -20,4 +20,12 @@ export * from './lib/footer/footer';
 export * from './lib/parametersmodal/parametersmodal';
 export * from './lib/field-container/field-container';
 export * from './lib/toggle/toggle';
+export * from './lib/sampling-config/sampling-config';
+export * from './lib/sample-location-row/sample-location-row';
+export * from './lib/superframe-location-row/superframe-location-row';
+export * from './lib/frame-location-mask/frame-location-mask';
+export * from './lib/analog/analog';
+export * from './lib/dits/dits';
+export * from './lib/discrete/discrete';
+export * from './lib/interpreted/interpreted';
 

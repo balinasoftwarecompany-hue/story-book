@@ -2549,6 +2549,132 @@
             "templateData": "<div class=\"dropdown-container\" [class.dropdown-disabled]=\"disabled\" [class.dropdown-open]=\"isOpen\">\n\n  <div class=\"dropdown-field\" (click)=\"toggleDropdown($event)\">\n\n    <!-- Label -->\n\n    @if (label) {\n\n    <label class=\"dropdown-label\">\n      {{ label }}\n    </label>\n\n    }\n\n\n    <!-- Selected Value -->\n\n    <span class=\"dropdown-value\" [class.dropdown-placeholder]=\"\n        !selectedOption\n      \">\n\n      {{\n      selectedOption?.label ||\n      placeholder\n      }}\n\n    </span>\n\n\n    <!-- Arrow -->\n\n    <span class=\"dropdown-arrow\" [class.arrow-up]=\"isOpen\"></span>\n\n  </div>\n\n\n  @if (isOpen) {\n\n  <div class=\"dropdown-menu\" (click)=\"$event.stopPropagation()\">\n\n    <!-- SEARCH -->\n\n    @if (searchable) {\n\n    <div class=\"dropdown-search\">\n\n      <input type=\"text\" class=\"dropdown-search-input\" placeholder=\"Search...\" [value]=\"searchText\"\n        (input)=\"onSearch($event)\" />\n\n    </div>\n\n    }\n\n\n    <!-- OPTIONS -->\n\n    <div class=\"dropdown-options\">\n\n      @for (\n      option of filteredOptions;\n      track option.value\n      ) {\n\n      <div class=\"dropdown-option\" [class.option-disabled]=\"\n              option.disabled\n            \" [class.option-selected]=\"\n              option.value === value\n            \" (click)=\"\n              selectOption(option, $event)\n            \">\n\n        {{ option.label }}\n\n      </div>\n\n      }\n\n\n      <!-- NO RESULTS -->\n\n      @if (\n      filteredOptions.length === 0\n      ) {\n\n      <div class=\"dropdown-no-result\">\n\n        No results found\n\n      </div>\n\n      }\n\n    </div>\n\n  </div>\n\n  }\n\n</div>"
         },
         {
+            "name": "FieldContainer",
+            "id": "component-FieldContainer-deab36a4bdd1b735d8c6f9a33f3d8357db03004a4199aa955e631480f8647d8fe5b2c1113e008dc08ff9df0c12f0abf05b56daa3a39e8a027f7052c516d3f0ce",
+            "file": "projects/balinaui-components/src/lib/field-container/field-container.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "brb-field-container",
+            "styleUrls": [
+                "./field-container.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./field-container.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "coverageIgnore": false,
+                    "name": "ariaLabel",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 19,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "customClass",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 16,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "title",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 13,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [
+                {
+                    "coverageIgnore": false,
+                    "name": "class",
+                    "actualName": "hostClasses",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 23,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {ChangeDetectionStrategy,Component,HostBinding,Input} from '@angular/core';\n\n@Component({\n  selector: 'brb-field-container',\n  standalone: true,\n  templateUrl: './field-container.html',\n  styleUrl: './field-container.css',\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class FieldContainer {\n\n  // Optional container title\n  @Input() title = '';\n\n  // Developer custom CSS class\n  @Input() customClass = '';\n\n  // Optional accessible label when there is no title\n  @Input() ariaLabel = '';\n\n  // Apply default and developer classes\n  @HostBinding('class')\n  get hostClasses(): string {\n    return [\n      'brb-field-container',\n      this.customClass\n    ]\n      .filter(Boolean)\n      .join(' ');\n  }\n\n  // Check whether the title exists\n  get hasTitle(): boolean {\n    return this.title.trim().length > 0;\n  }\n}\n",
+            "styleUrl": "./field-container.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "\n:host {\n  /* Container dimensions */\n  --field-container-width: 100%;\n  --field-container-min-height: auto;\n\n  /* Container appearance */\n  --field-container-background: #faf9fc;\n  --field-container-border: 1px solid #dedbe3;\n  --field-container-radius: 12px;\n\n  /* Container spacing */\n  --field-container-padding: 20px;\n  --field-container-gap: 16px;\n\n  /* Title appearance */\n  --field-container-title-color: #333333;\n  --field-container-title-size: 16px;\n  --field-container-title-weight: 600;\n  --field-container-title-padding: 0 8px;\n\n  /* Content layout */\n  --field-container-content-gap: 16px;\n\n  display: block;\n  width: 100%;\n  min-width: 0;\n  box-sizing: border-box;\n}\n\n/* MAIN CONTAINER */\n.field-container {\n  display: flex;\n  flex-direction: column;\n\n  width: var(--field-container-width);\n  min-height: var(--field-container-min-height);\n\n  min-width: 0;\n  margin: 0;\n\n  padding: var(--field-container-padding);\n\n  background: var(--field-container-background);\n  border: var(--field-container-border);\n  border-radius: var(--field-container-radius);\n\n  gap: var(--field-container-gap);\n\n  box-sizing: border-box;\n}\n\n/* TITLE */\n.field-container-title {\n  padding: var(--field-container-title-padding);\n\n  color: var(--field-container-title-color);\n\n  font-size: var(--field-container-title-size);\n  font-weight: var(--field-container-title-weight);\n\n  line-height: 1.4;\n\n  overflow-wrap: anywhere;\n}\n\n/* CONTENT AREA */\n.field-container-content {\n  display: flex;\n  flex-direction: row;\n  flex-wrap: wrap;\n\n  align-items: flex-start;\n\n  width: 100%;\n  min-width: 0;\n\n  gap: var(--field-container-content-gap);\n\n  box-sizing: border-box;\n}\n\n/* Prevent oversized content from breaking the container */\n.field-container-content > * {\n  min-width: 0;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n/* RESPONSIVE TABLET */\n@media (max-width: 768px) {\n  :host {\n    --field-container-padding: 16px;\n    --field-container-content-gap: 12px;\n  }\n\n  .field-container-content {\n    flex-wrap: wrap;\n  }\n}\n\n/* RESPONSIVE MOBILE */\n@media (max-width: 480px) {\n  :host {\n    --field-container-padding: 12px;\n    --field-container-radius: 8px;\n  }\n\n  .field-container-content {\n    flex-direction: column;\n    align-items: stretch;\n  }\n\n  .field-container-content > * {\n    width: 100%;\n    max-width: 100%;\n  }\n}\n",
+                    "styleUrl": "./field-container.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "accessors": {
+                "hostClasses": {
+                    "name": "hostClasses",
+                    "getSignature": {
+                        "name": "hostClasses",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 23,
+                        "rawdescription": "\n",
+                        "description": ""
+                    }
+                },
+                "hasTitle": {
+                    "name": "hasTitle",
+                    "getSignature": {
+                        "name": "hasTitle",
+                        "type": "boolean",
+                        "returnType": "boolean",
+                        "line": 33,
+                        "rawdescription": "\n",
+                        "description": ""
+                    }
+                }
+            },
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            },
+            "templateData": "<fieldset\n  class=\"field-container\"\n  [class.has-title]=\"hasTitle\"\n  [attr.aria-label]=\"!hasTitle && ariaLabel ? ariaLabel : null\"\n>\n\n  @if (hasTitle) {\n    <legend class=\"field-container-title\">\n      {{ title }}\n    </legend>\n  }\n\n  <div class=\"field-container-content\">\n    <ng-content></ng-content>\n  </div>\n\n</fieldset>\n"
+        },
+        {
             "name": "FlightCard",
             "id": "component-FlightCard-63daae279692ee109597d7fd1d6a112fff46f6d262827557a02bb20ffba723ade00ba0157c66e7151ad3f281bda5c191d70682c2503525d91af45ca7d039aaa8",
             "file": "projects/balinaui-components/src/lib/flight-card/flight-card.ts",
@@ -4514,7 +4640,7 @@
         },
         {
             "name": "ParametersModal",
-            "id": "component-ParametersModal-f86d517a03223e95f832bfe606469e8703183c0d6c31a292df3e8bb85bcbf85fbb829fd25f4abc076cf9fff0871481cc5132ff273fb9ff209599a67a75d46645",
+            "id": "component-ParametersModal-d78d0a5f05e8d816a593c5077763bdb60efda09183a9e427513cba53b5a529cfd5fd7293b84910fad13729f2ef2ab4e612b85a769981549e3ebedc965baa8622",
             "file": "projects/balinaui-components/src/lib/parametersmodal/parametersmodal.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -4542,7 +4668,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 32,
+                    "line": 23,
                     "type": "string",
                     "decorators": []
                 },
@@ -4554,7 +4680,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 28,
+                    "line": 19,
                     "type": "boolean",
                     "decorators": []
                 },
@@ -4566,7 +4692,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 29,
+                    "line": 20,
                     "type": "boolean",
                     "decorators": []
                 },
@@ -4578,7 +4704,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 25,
+                    "line": 16,
                     "type": "string",
                     "decorators": []
                 },
@@ -4590,7 +4716,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 22,
+                    "line": 13,
                     "type": "boolean",
                     "decorators": []
                 },
@@ -4602,7 +4728,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 30,
+                    "line": 21,
                     "type": "boolean",
                     "decorators": []
                 }
@@ -4614,7 +4740,7 @@
                     "defaultValue": "new EventEmitter<boolean>()",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "line": 35,
+                    "line": 26,
                     "type": "EventEmitter"
                 }
             ],
@@ -4627,7 +4753,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 49,
+                    "line": 40,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -4640,7 +4766,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 56,
+                    "line": 47,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -4662,7 +4788,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 69,
+                    "line": 60,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -4706,7 +4832,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 63,
+                    "line": 54,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -4738,7 +4864,7 @@
                     "deprecationMessage": "",
                     "rawdescription": "\n",
                     "description": "",
-                    "line": 39,
+                    "line": 30,
                     "type": "string",
                     "decorators": []
                 }
@@ -4762,7 +4888,7 @@
                     ],
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "line": 69
+                    "line": 60
                 }
             ],
             "standalone": true,
@@ -4770,7 +4896,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {\n  ChangeDetectionStrategy,\n  Component,\n  EventEmitter,\n  HostBinding,\n  HostListener,\n  Input,\n  Output\n} from '@angular/core';\n\n@Component({\n  selector: 'brb-parameters-modal',\n  standalone: true,\n  templateUrl: './parametersmodal.html',\n  styleUrl: './parametersmodal.css',\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class ParametersModal {\n\n  // Modal visibility\n  @Input() open = false;\n\n  // Developer customization\n  @Input() customClass = '';\n\n  // Modal configuration\n  @Input() closeOnBackdrop = true;\n  @Input() closeOnEscape = true;\n  @Input() showCloseButton = true;\n\n  @Input() ariaLabel = 'Dialog';\n\n  // Modal state event\n  @Output() openedChange = new EventEmitter<boolean>();\n\n  // Preserve default and developer classes\n  @HostBinding('class')\n  get hostClasses(): string {\n    return [\n      'brb-parameters-modal',\n      this.customClass\n    ]\n      .filter(Boolean)\n      .join(' ');\n  }\n\n  // Request modal closure\n  closeModal(): void {\n    if (!this.open) return;\n\n    this.openedChange.emit(false);\n  }\n\n  // Handle backdrop click\n  onBackdropClick(): void {\n    if (!this.closeOnBackdrop) return;\n\n    this.closeModal();\n  }\n\n  // Prevent clicks inside the modal from reaching backdrop\n  onModalClick(event: MouseEvent): void {\n    event.stopPropagation();\n  }\n\n  // Handle Escape key\n  @HostListener('document:keydown', ['$event'])\n  onDocumentKeydown(event: KeyboardEvent): void {\n    if (!this.open || !this.closeOnEscape) return;\n\n    if (event.key === 'Escape') {\n      event.preventDefault();\n      this.closeModal();\n    }\n  }\n}\n",
+            "sourceCode": "import {ChangeDetectionStrategy,Component,EventEmitter,HostBinding,HostListener,Input,Output} from '@angular/core';\n\n@Component({\n  selector: 'brb-parameters-modal',\n  standalone: true,\n  templateUrl: './parametersmodal.html',\n  styleUrl: './parametersmodal.css',\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class ParametersModal {\n\n  // Modal visibility\n  @Input() open = false;\n\n  // Developer customization\n  @Input() customClass = '';\n\n  // Modal configuration\n  @Input() closeOnBackdrop = true;\n  @Input() closeOnEscape = true;\n  @Input() showCloseButton = true;\n\n  @Input() ariaLabel = 'Dialog';\n\n  // Modal state event\n  @Output() openedChange = new EventEmitter<boolean>();\n\n  // Preserve default and developer classes\n  @HostBinding('class')\n  get hostClasses(): string {\n    return [\n      'brb-parameters-modal',\n      this.customClass\n    ]\n      .filter(Boolean)\n      .join(' ');\n  }\n\n  // Request modal closure\n  closeModal(): void {\n    if (!this.open) return;\n\n    this.openedChange.emit(false);\n  }\n\n  // Handle backdrop click\n  onBackdropClick(): void {\n    if (!this.closeOnBackdrop) return;\n\n    this.closeModal();\n  }\n\n  // Prevent clicks inside the modal from reaching backdrop\n  onModalClick(event: MouseEvent): void {\n    event.stopPropagation();\n  }\n\n  // Handle Escape key\n  @HostListener('document:keydown', ['$event'])\n  onDocumentKeydown(event: KeyboardEvent): void {\n    if (!this.open || !this.closeOnEscape) return;\n\n    if (event.key === 'Escape') {\n      event.preventDefault();\n      this.closeModal();\n    }\n  }\n}\n",
             "styleUrl": "./parametersmodal.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -4788,7 +4914,7 @@
                         "name": "hostClasses",
                         "type": "string",
                         "returnType": "string",
-                        "line": 39,
+                        "line": 30,
                         "rawdescription": "\n",
                         "description": ""
                     }
@@ -5319,6 +5445,203 @@
                 "outgoing": []
             },
             "templateData": "<div class=\"time-filter\" [class.time-filter-selected]=\"selected\" (click)=\"onClick($event)\"\n  role=\"button\" tabindex=\"0\">\n\n\n  <div class=\"radio-circle\" [class.selected]=\"selected\">\n\n    <div class=\"radio-dot\"></div>\n\n  </div>\n\n\n  <span class=\"label\">\n    {{ label }}\n  </span>\n\n</div>"
+        },
+        {
+            "name": "Toggle",
+            "id": "component-Toggle-23dbe0a2fa4b5a3bab4468ffd8587f3f3cf1051505f9480d63a1d573f7720ba4f6347d6a7e33defe7a3c4d2520622dfb2af68f1ad4079c6f053251931f6d203b",
+            "file": "projects/balinaui-components/src/lib/toggle/toggle.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "brb-toggle",
+            "styleUrls": [
+                "./toggle.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./toggle.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "coverageIgnore": false,
+                    "name": "ariaLabel",
+                    "defaultValue": "'Toggle selection'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 22,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "customClass",
+                    "defaultValue": "''",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 21,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "disabled",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 20,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "noLabel",
+                    "defaultValue": "'No'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 17,
+                    "type": "string",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "value",
+                    "defaultValue": "false",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 13,
+                    "type": "boolean",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "yesLabel",
+                    "defaultValue": "'Yes'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 16,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "valueChange",
+                    "coverageIgnore": false,
+                    "defaultValue": "new EventEmitter<boolean>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 25,
+                    "type": "EventEmitter"
+                }
+            ],
+            "propertiesClass": [],
+            "methodsClass": [
+                {
+                    "name": "selectValue",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "selectedValue",
+                            "type": "boolean",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 38,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "jsdoctags": [
+                        {
+                            "name": "selectedValue",
+                            "type": "boolean",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [
+                {
+                    "coverageIgnore": false,
+                    "name": "class",
+                    "actualName": "hostClasses",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "line": 29,
+                    "type": "string",
+                    "decorators": []
+                }
+            ],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {ChangeDetectionStrategy,Component,EventEmitter,HostBinding,Input,Output} from '@angular/core';\n\n@Component({\n  selector: 'brb-toggle',\n  standalone: true,\n  templateUrl: './toggle.html',\n  styleUrl: './toggle.css',\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class Toggle {\n\n  // Selected value: true = Yes, false = No\n  @Input() value = false;\n\n  // Toggle labels\n  @Input() yesLabel = 'Yes';\n  @Input() noLabel = 'No';\n\n  // Component configuration\n  @Input() disabled = false;\n  @Input() customClass = '';\n  @Input() ariaLabel = 'Toggle selection';\n\n  // Emit selected value\n  @Output() valueChange = new EventEmitter<boolean>();\n\n  // Apply host classes\n  @HostBinding('class')\n  get hostClasses(): string {\n    return [\n      'brb-toggle',\n      this.customClass,\n      this.disabled ? 'toggle-disabled' : ''\n    ].filter(Boolean).join(' ');\n  }\n\n  // Select Yes or No\n  selectValue(selectedValue: boolean): void {\n    if (this.disabled || this.value === selectedValue) {\n      return;\n    }\n\n    this.valueChange.emit(selectedValue);\n  }\n}\n",
+            "styleUrl": "./toggle.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ":host {\n  /* Dimensions */\n  --toggle-width: 132px;\n  --toggle-height: 42px;\n\n  /* Colors */\n  --toggle-background: #ffffff;\n  --toggle-active-background: #68459a;\n  --toggle-text-color: #999999;\n  --toggle-active-text-color: #ffffff;\n\n  /* Border */\n  --toggle-border: 1px solid #bdb9c3;\n  --toggle-radius: 9px;\n\n  /* Typography */\n  --toggle-font-family: Arial, Helvetica, sans-serif;\n  --toggle-font-size: 14px;\n  --toggle-font-weight: 600;\n\n  /* Spacing */\n  --toggle-padding: 2px;\n\n  display: inline-flex;\n  width: var(--toggle-width);\n  max-width: 100%;\n  min-width: 0;\n  box-sizing: border-box;\n  font-family: var(--toggle-font-family);\n}\n\n.toggle-container {\n  display: flex;\n  align-items: stretch;\n\n  width: 100%;\n  min-width: 0;\n  height: var(--toggle-height);\n\n  padding: var(--toggle-padding);\n\n  background: var(--toggle-background);\n  border: var(--toggle-border);\n  border-radius: var(--toggle-radius);\n\n  overflow: hidden;\n  box-sizing: border-box;\n}\n\n.toggle-option {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n\n  flex: 1 1 50%;\n  min-width: 0;\n\n  padding: 4px 8px;\n\n  appearance: none;\n  border: none;\n  border-radius: 0;\n\n  background: transparent;\n  color: var(--toggle-text-color);\n\n  font-family: var(--toggle-font-family);\n  font-size: var(--toggle-font-size);\n  font-weight: var(--toggle-font-weight);\n\n  line-height: 1.2;\n  text-align: center;\n  white-space: nowrap;\n\n  cursor: pointer;\n  user-select: none;\n\n  transition:\n    background 160ms ease,\n    color 160ms ease,\n    opacity 160ms ease;\n}\n\n.toggle-option:first-child {\n  border-radius: calc(var(--toggle-radius) - 2px) 0 0\n    calc(var(--toggle-radius) - 2px);\n}\n\n.toggle-option:last-child {\n  border-radius: 0 calc(var(--toggle-radius) - 2px)\n    calc(var(--toggle-radius) - 2px) 0;\n}\n\n/* Selected option */\n.toggle-option.active {\n  background: var(--toggle-active-background);\n  color: var(--toggle-active-text-color);\n}\n\n/* Focus accessibility */\n.toggle-option:focus-visible {\n  position: relative;\n  z-index: 1;\n  outline: 2px solid var(--toggle-active-background);\n  outline-offset: -3px;\n}\n\n/* Disabled state */\n:host(.toggle-disabled) {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n:host(.toggle-disabled) .toggle-container {\n  pointer-events: none;\n}\n\n.toggle-option:disabled {\n  cursor: not-allowed;\n}\n\n/* Responsive */\n@media (max-width: 480px) {\n  :host {\n    --toggle-width: 100%;\n    --toggle-height: 42px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .toggle-option {\n    transition: none;\n  }\n}\n",
+                    "styleUrl": "./toggle.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "accessors": {
+                "hostClasses": {
+                    "name": "hostClasses",
+                    "getSignature": {
+                        "name": "hostClasses",
+                        "type": "string",
+                        "returnType": "string",
+                        "line": 29,
+                        "rawdescription": "\n",
+                        "description": ""
+                    }
+                }
+            },
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            },
+            "templateData": "<div\n  class=\"toggle-container\"\n  role=\"radiogroup\"\n  [attr.aria-label]=\"ariaLabel\"\n  [attr.aria-disabled]=\"disabled\"\n>\n\n  <!-- YES OPTION -->\n  <button\n    type=\"button\"\n    class=\"toggle-option\"\n    [class.active]=\"value === true\"\n    [disabled]=\"disabled\"\n    role=\"radio\"\n    [attr.aria-checked]=\"value === true\"\n    (click)=\"selectValue(true)\"\n  >\n    {{ yesLabel }}\n  </button>\n\n  <!-- NO OPTION -->\n  <button\n    type=\"button\"\n    class=\"toggle-option\"\n    [class.active]=\"value === false\"\n    [disabled]=\"disabled\"\n    role=\"radio\"\n    [attr.aria-checked]=\"value === false\"\n    (click)=\"selectValue(false)\"\n  >\n    {{ noLabel }}\n  </button>\n\n</div>\n"
         }
     ],
     "modules": [],
@@ -5400,6 +5723,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    title: 'User Settings',\n\n    description:\n      'The developer can put any components inside the modal.',\n\n    isOpen: true,\n\n    customClass: 'profile-modal',\n\n  },\n\n\n  render: (args) => ({\n\n    props: {\n\n      ...args,\n\n      cancel: () => {\n        args.isOpen = false;\n      },\n\n      save: () => {\n        console.log('Settings saved');\n      },\n\n    },\n\n\n    template: `\n\n      <brb-modal\n\n        [title]=\"title\"\n\n        [description]=\"description\"\n\n        [isOpen]=\"isOpen\"\n\n        [customClass]=\"customClass\"\n\n        [showCloseButton]=\"true\"\n\n        [closeOnBackdropClick]=\"true\"\n\n        [closeOnEscape]=\"true\"\n      >\n\n\n        <brb-text-box\n\n          label=\"Username\"\n\n          placeholder=\"Enter username\"\n        >\n\n        </brb-text-box>\n\n\n        <brb-text-box\n\n          label=\"Email\"\n\n          placeholder=\"Enter email\"\n        >\n\n        </brb-text-box>\n\n\n        <brb-multi-select-dropdown\n\n          label=\"Select Roles\"\n        >\n\n        </brb-multi-select-dropdown>\n\n\n        <!-- DEVELOPER BUTTONS -->\n\n        <div class=\"storybook-modal-actions\">\n\n\n          <brb-button\n\n            label=\"Cancel\"\n\n            [clickable]=\"true\"\n\n            (clicked)=\"cancel()\"\n          >\n\n          </brb-button>\n\n\n          <brb-button\n\n            label=\"Save\"\n\n            [clickable]=\"true\"\n\n            (clicked)=\"save()\"\n          >\n\n          </brb-button>\n\n\n        </div>\n\n\n      </brb-modal>\n\n    `,\n\n  }),\n\n}"
+            },
+            {
+                "name": "CustomLabels",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    ...Default.args,\n    yesLabel: 'Active',\n    noLabel: 'Inactive',\n    value: true\n  }\n}"
             },
             {
                 "name": "CustomLinks",
@@ -5537,12 +5871,34 @@
                 "name": "CustomStyling",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    title: 'Custom Container',\n    customClass: 'my-custom-container',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        style=\"\n          --field-container-background: #f0f4ff;\n          --field-container-border: 2px solid #6366f1;\n          --field-container-radius: 16px;\n          --field-container-padding: 24px;\n          --field-container-title-color: #4338ca;\n        \"\n      >\n        <p>\n          This container uses customized CSS variables.\n        </p>\n      </brb-field-container>\n    `\n  })\n}"
+            },
+            {
+                "name": "CustomStyling",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/parametersmodal/parametersmodal.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    ...Default.args,\n    customClass: 'custom-parameters-modal',\n    ariaLabel: 'Custom styled modal'\n  },\n\n  render: (args) => ({\n    props: {\n      ...args,\n      background: '#f8f5ff'\n    },\n\n    template: `\n      <brb-parameters-modal\n        [open]=\"open\"\n        [customClass]=\"customClass\"\n        [closeOnBackdrop]=\"closeOnBackdrop\"\n        [closeOnEscape]=\"closeOnEscape\"\n        [showCloseButton]=\"showCloseButton\"\n        [ariaLabel]=\"ariaLabel\"\n        [style.--parameters-modal-background]=\"background\"\n        [style.--parameters-modal-radius]=\"'20px'\"\n        [style.--parameters-modal-width]=\"'750px'\"\n        (openedChange)=\"openedChange($event)\"\n      >\n\n        <div brb-modal-header>\n          <h2>Custom Styled Modal</h2>\n        </div>\n\n        <div brb-modal-body>\n          <p>\n            This modal demonstrates CSS variable customization.\n          </p>\n        </div>\n\n        <div brb-modal-footer>\n          <button type=\"button\">Cancel</button>\n          <button type=\"button\">Save</button>\n        </div>\n\n      </brb-parameters-modal>\n    `\n  })\n}"
+            },
+            {
+                "name": "CustomStyling",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    ...Default.args,\n    customClass: 'custom-toggle'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-toggle\n        [value]=\"value\"\n        [yesLabel]=\"yesLabel\"\n        [noLabel]=\"noLabel\"\n        [disabled]=\"disabled\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        [style.--toggle-width]=\"'180px'\"\n        [style.--toggle-height]=\"'50px'\"\n        [style.--toggle-active-background]=\"'#2563eb'\"\n        [style.--toggle-radius]=\"'12px'\"\n        [style.--toggle-font-size]=\"'16px'\"\n        (valueChange)=\"valueChange($event)\"\n      ></brb-toggle>\n    `\n  })\n}"
             },
             {
                 "name": "Default",
@@ -5603,23 +5959,34 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n\n  args: {\n\n    flightNumber: 'ET-123',\n\n    route:\n      'Addis Ababa (ADD) to Nairobi (NBO)',\n\n    date:\n      'June 14, 2026',\n\n    airTime:\n      '2h 10m',\n\n    description:\n      'This Flight Data Monitoring (FDM) report summarizes the operational performance of Flight ET-123 during its journey from Addis Ababa (ADD) to Nairobi (NBO). The aircraft departed on 14 June 2026 at 08:15 UTC and arrived at its destination at 10:05 UTC.',\n\n    clickable: false,\n\n    disabled: false,\n\n    customClass: ''\n  }\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    label: 'City',\n\n    placeholder: 'Select city',\n\n    options,\n\n    value: '',\n\n    disabled: false,\n\n    searchable: true,\n\n    customClass: ''\n  }\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    title: 'Aged 1',\n    customClass: '',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Sample</label>\n          <input value=\"1\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Location</label>\n          <input value=\"LSD\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Word</label>\n          <input placeholder=\"e.g. 12\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Subframe</label>\n          <input placeholder=\"Select subframe\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Start Bit</label>\n          <input placeholder=\"Select start bit\" />\n        </div>\n\n      </brb-field-container>\n    `\n  })\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    flightNumber: 'ET-123',\n\n    route:\n      'Addis Ababa (ADD) to Nairobi (NBO)',\n\n    date:\n      'June 14, 2026',\n\n    airTime:\n      '2h 10m',\n\n    description:\n      'This Flight Data Monitoring (FDM) report summarizes the operational performance of Flight ET-123 during its journey from Addis Ababa (ADD) to Nairobi (NBO). The aircraft departed on 14 June 2026 at 08:15 UTC and arrived at its destination at 10:05 UTC.',\n\n    clickable: false,\n\n    disabled: false,\n\n    customClass: ''\n  }\n}"
             },
             {
                 "name": "Default",
@@ -5688,6 +6055,17 @@
                 "defaultValue": "{\n\n  args: {\n\n    label: 'Last 24 Hours',\n\n    value: '24h',\n\n    selectedValue: null,\n\n    customClass: '',\n\n    clickable: true,\n\n    disabled: false\n  }\n}"
             },
             {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    value: false,\n    yesLabel: 'Yes',\n    noLabel: 'No',\n    disabled: false,\n    customClass: '',\n    ariaLabel: 'Toggle selection'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-toggle\n        [value]=\"value\"\n        [yesLabel]=\"yesLabel\"\n        [noLabel]=\"noLabel\"\n        [disabled]=\"disabled\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        (valueChange)=\"valueChange($event)\"\n      ></brb-toggle>\n    `\n  })\n}"
+            },
+            {
                 "name": "Disabled",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5735,23 +6113,23 @@
                 "name": "Disabled",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n\n  args: {\n\n    ...Default.args,\n\n    disabled: true\n  }\n}"
-            },
-            {
-                "name": "Disabled",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    label: 'City',\n\n    placeholder: 'Select city',\n\n    options,\n\n    value: '',\n\n    disabled: true,\n\n    searchable: true,\n\n    customClass: ''\n  }\n}"
+            },
+            {
+                "name": "Disabled",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n\n  args: {\n\n    ...Default.args,\n\n    disabled: true\n  }\n}"
             },
             {
                 "name": "Disabled",
@@ -5798,6 +6176,17 @@
                 "defaultValue": "{\n\n  args: {\n\n    label: 'Last 24 Hours',\n\n    value: '24h',\n\n    selectedValue: null,\n\n    customClass: '',\n\n    clickable: true,\n\n    disabled: true\n  }\n}"
             },
             {
+                "name": "Disabled",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    ...Default.args,\n    disabled: true\n  }\n}"
+            },
+            {
                 "name": "Email",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5829,6 +6218,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    title: 'Export',\n\n    description:\n      'Save or download data in a different file format for sharing or further use.',\n\n    isOpen: true,\n\n    customClass: 'export-modal',\n\n    showCloseButton: true,\n\n    closeOnBackdropClick: true,\n\n    closeOnEscape: true,\n\n    disabled: false,\n\n  },\n\n\n  render: (args) => ({\n\n    props: {\n\n      ...args,\n\n      closeExport: () => {\n        args.isOpen = false;\n      },\n\n      exportData: () => {\n        console.log('Export data');\n      },\n\n    },\n\n\n    template: `\n\n      <brb-modal\n\n        [title]=\"title\"\n\n        [description]=\"description\"\n\n        [isOpen]=\"isOpen\"\n\n        [customClass]=\"customClass\"\n\n        [showCloseButton]=\"showCloseButton\"\n\n        [closeOnBackdropClick]=\"closeOnBackdropClick\"\n\n        [closeOnEscape]=\"closeOnEscape\"\n\n        [disabled]=\"disabled\"\n\n        (closed)=\"closed($event)\"\n\n        (backdropClick)=\"backdropClick($event)\"\n      >\n\n\n        <!-- EXPORT OPTIONS -->\n\n        <div class=\"export-options\">\n\n\n          <div class=\"export-option\">\n\n            <input type=\"checkbox\">\n\n            <div>\n\n              <strong>Excel</strong>\n\n              <span>\n                Spreadsheet for organizing and analyzing data.\n              </span>\n\n            </div>\n\n          </div>\n\n\n          <div class=\"export-option\">\n\n            <input type=\"checkbox\">\n\n            <div>\n\n              <strong>Json</strong>\n\n              <span>\n                Lightweight format for storing and exchanging data.\n              </span>\n\n            </div>\n\n          </div>\n\n\n          <div class=\"export-option\">\n\n            <input type=\"checkbox\">\n\n            <div>\n\n              <strong>XML</strong>\n\n              <span>\n                Markup language for structured data storage and transfer.\n              </span>\n\n            </div>\n\n          </div>\n\n\n          <div class=\"export-option\">\n\n            <input type=\"checkbox\">\n\n            <div>\n\n              <strong>Email</strong>\n\n              <brb-text-box\n\n                placeholder=\"Link:\"\n              >\n\n              </brb-text-box>\n\n            </div>\n\n          </div>\n\n\n          <div class=\"export-option\">\n\n            <input type=\"checkbox\">\n\n            <div>\n\n              <strong>Other</strong>\n\n              <span>\n                Choose another export format.\n              </span>\n\n            </div>\n\n          </div>\n\n\n        </div>\n\n\n        <!-- DEVELOPER FOOTER -->\n\n        <div class=\"storybook-modal-actions\">\n\n\n          <brb-button\n\n            label=\"Close\"\n\n            [clickable]=\"true\"\n\n            (clicked)=\"closeExport()\"\n          >\n\n          </brb-button>\n\n\n          <brb-button\n\n            label=\"Export\"\n\n            [clickable]=\"true\"\n\n            (clicked)=\"exportData()\"\n          >\n\n          </brb-button>\n\n\n        </div>\n\n\n      </brb-modal>\n\n    `,\n\n  }),\n\n}"
+            },
+            {
+                "name": "FlexibleContent",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    title: 'Flexible Container',\n    customClass: '',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <div style=\"\n          flex: 1 1 200px;\n          min-width: 0;\n          overflow-wrap: anywhere;\n        \">\n          This is a flexible content section that can\n          wrap and resize according to the available\n          container space.\n        </div>\n\n        <div style=\"\n          flex: 1 1 200px;\n          min-width: 0;\n        \">\n          Another developer-provided content section.\n        </div>\n      </brb-field-container>\n    `\n  })\n}"
             },
             {
                 "name": "Large",
@@ -6021,23 +6421,34 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<FlightCard>",
-                "defaultValue": "{\n\n  title: 'Components/Flight Card',\n\n  component: FlightCard,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    // INPUTS\n\n    flightNumber: {\n      control: 'text'\n    },\n\n    route: {\n      control: 'text'\n    },\n\n    date: {\n      control: 'text'\n    },\n\n    airTime: {\n      control: 'text'\n    },\n\n    description: {\n      control: 'text'\n    },\n\n    clickable: {\n      control: 'boolean'\n    },\n\n    disabled: {\n      control: 'boolean'\n    },\n\n    customClass: {\n      control: 'text'\n    },\n\n\n    // EVENTS\n\n\n    clicked: {\n      action: 'clicked'\n    }\n  }\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<Dropdown>",
                 "defaultValue": "{\n\n  title: 'Components/Dropdown',\n\n  component: Dropdown,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    // INPUTS\n\n    label: {\n      control: 'text',\n      description: 'Dropdown floating label'\n    },\n\n    placeholder: {\n      control: 'text',\n      description: 'Text displayed when nothing is selected'\n    },\n\n    options: {\n      control: 'object',\n      description: 'Dropdown options'\n    },\n\n    value: {\n      control: 'text',\n      description: 'Selected option value'\n    },\n\n    disabled: {\n      control: 'boolean'\n    },\n\n    searchable: {\n      control: 'boolean'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer custom CSS class'\n    },\n\n\n    // EVENTS\n\n    valueChange: {\n      action: 'valueChange'\n    },\n\n    selectionChange: {\n      action: 'selectionChange'\n    },\n\n    openedChange: {\n      action: 'openedChange'\n    },\n\n    clicked: {\n      action: 'clicked'\n    }\n  }\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<FieldContainer>",
+                "defaultValue": "{\n  title: 'Components/Field Container',\n\n  component: FieldContainer,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: `\nA reusable bordered content container with an optional title.\n\nDevelopers can insert any HTML or Angular components\nusing content projection.\n\nThe title is optional. The container can also be used\nwithout a title.\n        `\n      }\n    }\n  },\n\n  argTypes: {\n    title: {\n      control: 'text',\n      description: 'Optional title displayed on the container border.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer-defined CSS class.'\n    },\n\n    ariaLabel: {\n      control: 'text',\n      description: 'Accessible label when no title is provided.'\n    }\n  }\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<FlightCard>",
+                "defaultValue": "{\n\n  title: 'Components/Flight Card',\n\n  component: FlightCard,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    // INPUTS\n\n    flightNumber: {\n      control: 'text'\n    },\n\n    route: {\n      control: 'text'\n    },\n\n    date: {\n      control: 'text'\n    },\n\n    airTime: {\n      control: 'text'\n    },\n\n    description: {\n      control: 'text'\n    },\n\n    clickable: {\n      control: 'boolean'\n    },\n\n    disabled: {\n      control: 'boolean'\n    },\n\n    customClass: {\n      control: 'text'\n    },\n\n\n    // EVENTS\n\n\n    clicked: {\n      action: 'clicked'\n    }\n  }\n}"
             },
             {
                 "name": "meta",
@@ -6128,6 +6539,17 @@
                 "defaultValue": "{\n\n  title: 'Components/Time Filter',\n\n  component: TimeFilter,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'centered'\n  },\n\n  argTypes: {\n\n    // INPUTS\n\n    label: {\n      control: 'text',\n\n      description:\n        'Text displayed beside the time filter'\n    },\n\n    value: {\n      control: 'text',\n\n      description:\n        'Unique value of the time filter'\n    },\n\n    selectedValue: {\n      control: 'text',\n\n      description:\n        'Optional external value for connected groups'\n    },\n\n    customClass: {\n      control: 'text',\n\n      description:\n        'Developer custom CSS class'\n    },\n\n    clickable: {\n      control: 'boolean',\n\n      description:\n        'Controls whether the component can be clicked'\n    },\n\n    disabled: {\n      control: 'boolean',\n\n      description:\n        'Disables the time filter'\n    },\n\n\n    // OUTPUTS\n\n    selectedValueChange: {\n      action: 'selectedValueChange',\n\n      description:\n        'Emitted when selection changes'\n    },\n\n    clicked: {\n      action: 'clicked',\n\n      description:\n        'Emitted when the component is clicked'\n    }\n  }\n}"
             },
             {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<Toggle>",
+                "defaultValue": "{\n  title: 'Components/Toggle',\n\n  component: Toggle,\n\n  decorators: [\n    moduleMetadata({\n      imports: [Toggle]\n    })\n  ],\n\n  tags: ['autodocs'],\n\n  parameters: {\n    docs: {\n      description: {\n        component: `\nA reusable two-option toggle component.\n\nDevelopers can customize labels, selected value,\ndisabled state, CSS classes and CSS variables.\n        `\n      }\n    }\n  },\n\n  argTypes: {\n    value: {\n      control: 'boolean',\n      description: 'True selects Yes; false selects No.'\n    },\n\n    yesLabel: {\n      control: 'text',\n      description: 'Label for the Yes option.'\n    },\n\n    noLabel: {\n      control: 'text',\n      description: 'Label for the No option.'\n    },\n\n    disabled: {\n      control: 'boolean',\n      description: 'Disables both options.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer custom CSS class.'\n    },\n\n    ariaLabel: {\n      control: 'text',\n      description: 'Accessible group label.'\n    },\n\n    valueChange: {\n      action: 'valueChange',\n      description: 'Emits the newly selected boolean value.'\n    }\n  }\n}"
+            },
+            {
                 "name": "MultipleLevels",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -6148,6 +6570,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n\n  args: {\n\n    label: 'Add Parameters',\n\n    placeholder: 'Select options',\n\n    options,\n\n    selectedValues: [],\n\n    useCheckbox: false,\n\n    disabled: false,\n\n    customClass: '',\n  },\n}"
+            },
+            {
+                "name": "NoSelected",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    ...Default.args,\n    value: false\n  }\n}"
             },
             {
                 "name": "NotClickable",
@@ -6458,6 +6891,17 @@
                 "defaultValue": "{\n\n  args: {\n\n    label: 'City',\n\n    placeholder: 'Select city',\n\n    options,\n\n    value: '',\n\n    disabled: false,\n\n    searchable: false,\n\n    customClass: ''\n  }\n}"
             },
             {
+                "name": "WithoutTitle",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    title: '',\n    customClass: '',\n    ariaLabel: 'Parameter information'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <p>\n          Developers can use the container without a title.\n        </p>\n      </brb-field-container>\n    `\n  })\n}"
+            },
+            {
                 "name": "WithText",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -6500,6 +6944,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    placeholder: 'Flight Numbers.......',\n    value: 'ET123',\n    type: 'text',\n    disabled: false,\n    readonly: false,\n    customClass: '',\n  },\n}"
+            },
+            {
+                "name": "YesSelected",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    ...Default.args,\n    value: true\n  }\n}"
             }
         ],
         "functions": [],
@@ -6613,8 +7068,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<FlightCard>",
-                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
+                "rawtype": "StoryObj<Dropdown>",
+                "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6626,8 +7081,21 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<Dropdown>",
-                "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
+                "rawtype": "StoryObj<FieldContainer>",
+                "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<FlightCard>",
+                "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6732,6 +7200,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<TimeFilter>",
                 "file": "projects/balinaui-components/src/lib/time-filter/time-filter.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<Toggle>",
+                "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7237,6 +7718,85 @@
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{\n\n  args: {\n\n    title: 'Profile Name',\n\n    description: '',\n\n    isOpen: true,\n\n    customClass: 'small-modal',\n\n    showCloseButton: true,\n\n    closeOnBackdropClick: true,\n\n    closeOnEscape: true,\n\n  },\n\n\n  render: (args) => ({\n\n    props: {\n\n      ...args,\n\n    },\n\n\n    template: `\n\n      <brb-modal\n\n        [title]=\"title\"\n\n        [description]=\"description\"\n\n        [isOpen]=\"isOpen\"\n\n        [customClass]=\"customClass\"\n\n        [showCloseButton]=\"showCloseButton\"\n\n        [closeOnBackdropClick]=\"closeOnBackdropClick\"\n\n        [closeOnEscape]=\"closeOnEscape\"\n      >\n\n        <brb-text-box\n\n          label=\"Name\"\n\n          placeholder=\"Enter your name\"\n        >\n\n        </brb-text-box>\n\n\n      </brb-modal>\n\n    `,\n\n  }),\n\n}"
+                }
+            ],
+            "projects/balinaui-components/src/lib/toggle/toggle.stories.ts": [
+                {
+                    "name": "CustomLabels",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    ...Default.args,\n    yesLabel: 'Active',\n    noLabel: 'Inactive',\n    value: true\n  }\n}"
+                },
+                {
+                    "name": "CustomStyling",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    ...Default.args,\n    customClass: 'custom-toggle'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-toggle\n        [value]=\"value\"\n        [yesLabel]=\"yesLabel\"\n        [noLabel]=\"noLabel\"\n        [disabled]=\"disabled\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        [style.--toggle-width]=\"'180px'\"\n        [style.--toggle-height]=\"'50px'\"\n        [style.--toggle-active-background]=\"'#2563eb'\"\n        [style.--toggle-radius]=\"'12px'\"\n        [style.--toggle-font-size]=\"'16px'\"\n        (valueChange)=\"valueChange($event)\"\n      ></brb-toggle>\n    `\n  })\n}"
+                },
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    value: false,\n    yesLabel: 'Yes',\n    noLabel: 'No',\n    disabled: false,\n    customClass: '',\n    ariaLabel: 'Toggle selection'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-toggle\n        [value]=\"value\"\n        [yesLabel]=\"yesLabel\"\n        [noLabel]=\"noLabel\"\n        [disabled]=\"disabled\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        (valueChange)=\"valueChange($event)\"\n      ></brb-toggle>\n    `\n  })\n}"
+                },
+                {
+                    "name": "Disabled",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    ...Default.args,\n    disabled: true\n  }\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<Toggle>",
+                    "defaultValue": "{\n  title: 'Components/Toggle',\n\n  component: Toggle,\n\n  decorators: [\n    moduleMetadata({\n      imports: [Toggle]\n    })\n  ],\n\n  tags: ['autodocs'],\n\n  parameters: {\n    docs: {\n      description: {\n        component: `\nA reusable two-option toggle component.\n\nDevelopers can customize labels, selected value,\ndisabled state, CSS classes and CSS variables.\n        `\n      }\n    }\n  },\n\n  argTypes: {\n    value: {\n      control: 'boolean',\n      description: 'True selects Yes; false selects No.'\n    },\n\n    yesLabel: {\n      control: 'text',\n      description: 'Label for the Yes option.'\n    },\n\n    noLabel: {\n      control: 'text',\n      description: 'Label for the No option.'\n    },\n\n    disabled: {\n      control: 'boolean',\n      description: 'Disables both options.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer custom CSS class.'\n    },\n\n    ariaLabel: {\n      control: 'text',\n      description: 'Accessible group label.'\n    },\n\n    valueChange: {\n      action: 'valueChange',\n      description: 'Emits the newly selected boolean value.'\n    }\n  }\n}"
+                },
+                {
+                    "name": "NoSelected",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    ...Default.args,\n    value: false\n  }\n}"
+                },
+                {
+                    "name": "YesSelected",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    ...Default.args,\n    value: true\n  }\n}"
                 }
             ],
             "projects/balinaui-components/src/lib/navbar/navbar.stories.ts": [
@@ -7748,6 +8308,63 @@
                     "defaultValue": "{\n\n  args: {\n\n    label: 'Last 24 Hours',\n\n    value: '24h',\n\n    selectedValue: '24h',\n\n    customClass: '',\n\n    clickable: true,\n\n    disabled: false\n  }\n}"
                 }
             ],
+            "projects/balinaui-components/src/lib/field-container/field-container.stories.ts": [
+                {
+                    "name": "CustomStyling",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    title: 'Custom Container',\n    customClass: 'my-custom-container',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n        style=\"\n          --field-container-background: #f0f4ff;\n          --field-container-border: 2px solid #6366f1;\n          --field-container-radius: 16px;\n          --field-container-padding: 24px;\n          --field-container-title-color: #4338ca;\n        \"\n      >\n        <p>\n          This container uses customized CSS variables.\n        </p>\n      </brb-field-container>\n    `\n  })\n}"
+                },
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    title: 'Aged 1',\n    customClass: '',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Sample</label>\n          <input value=\"1\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Location</label>\n          <input value=\"LSD\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Word</label>\n          <input placeholder=\"e.g. 12\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Subframe</label>\n          <input placeholder=\"Select subframe\" />\n        </div>\n\n        <div style=\"\n          display: flex;\n          flex: 1 1 140px;\n          flex-direction: column;\n          gap: 8px;\n        \">\n          <label>Start Bit</label>\n          <input placeholder=\"Select start bit\" />\n        </div>\n\n      </brb-field-container>\n    `\n  })\n}"
+                },
+                {
+                    "name": "FlexibleContent",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    title: 'Flexible Container',\n    customClass: '',\n    ariaLabel: ''\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <div style=\"\n          flex: 1 1 200px;\n          min-width: 0;\n          overflow-wrap: anywhere;\n        \">\n          This is a flexible content section that can\n          wrap and resize according to the available\n          container space.\n        </div>\n\n        <div style=\"\n          flex: 1 1 200px;\n          min-width: 0;\n        \">\n          Another developer-provided content section.\n        </div>\n      </brb-field-container>\n    `\n  })\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<FieldContainer>",
+                    "defaultValue": "{\n  title: 'Components/Field Container',\n\n  component: FieldContainer,\n\n  tags: ['autodocs'],\n\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: `\nA reusable bordered content container with an optional title.\n\nDevelopers can insert any HTML or Angular components\nusing content projection.\n\nThe title is optional. The container can also be used\nwithout a title.\n        `\n      }\n    }\n  },\n\n  argTypes: {\n    title: {\n      control: 'text',\n      description: 'Optional title displayed on the container border.'\n    },\n\n    customClass: {\n      control: 'text',\n      description: 'Developer-defined CSS class.'\n    },\n\n    ariaLabel: {\n      control: 'text',\n      description: 'Accessible label when no title is provided.'\n    }\n  }\n}"
+                },
+                {
+                    "name": "WithoutTitle",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    title: '',\n    customClass: '',\n    ariaLabel: 'Parameter information'\n  },\n\n  render: (args) => ({\n    props: args,\n\n    template: `\n      <brb-field-container\n        [title]=\"title\"\n        [customClass]=\"customClass\"\n        [ariaLabel]=\"ariaLabel\"\n      >\n        <p>\n          Developers can use the container without a title.\n        </p>\n      </brb-field-container>\n    `\n  })\n}"
+                }
+            ],
             "projects/balinaui-components/src/lib/parametersmodal/parametersmodal.stories.ts": [
                 {
                     "name": "CustomStyling",
@@ -8080,21 +8697,6 @@
                     "kind": 184
                 }
             ],
-            "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<FlightCard>",
-                    "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts": [
                 {
                     "name": "Story",
@@ -8103,6 +8705,36 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<Dropdown>",
                     "file": "projects/balinaui-components/src/lib/dropdown/dropdown.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/balinaui-components/src/lib/field-container/field-container.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<FieldContainer>",
+                    "file": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<FlightCard>",
+                    "file": "projects/balinaui-components/src/lib/flight-card/flight-card.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8223,6 +8855,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<TimeFilter>",
                     "file": "projects/balinaui-components/src/lib/time-filter/time-filter.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/balinaui-components/src/lib/toggle/toggle.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<Toggle>",
+                    "file": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8740,6 +9387,75 @@
                 "name": "DropdownOption",
                 "coveragePercent": 0,
                 "coverageCount": "0/4",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "CustomStyling",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "FlexibleContent",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "WithoutTitle",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/field-container/field-container.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "FieldContainer",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
                 "status": "low"
             },
             {
@@ -9538,6 +10254,95 @@
                 "name": "TimeFilter",
                 "coveragePercent": 0,
                 "coverageCount": "0/12",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "CustomLabels",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "CustomStyling",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Disabled",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "NoSelected",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "YesSelected",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/balinaui-components/src/lib/toggle/toggle.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "Toggle",
+                "coveragePercent": 0,
+                "coverageCount": "0/10",
                 "status": "low"
             },
             {
