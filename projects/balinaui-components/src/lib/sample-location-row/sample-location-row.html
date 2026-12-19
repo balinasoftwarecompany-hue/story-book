@@ -17,7 +17,10 @@
     [attr.aria-readonly]="readonly ? 'true' : null"
     [attr.aria-invalid]="hasVisibleError ? 'true' : null"
   >
-    <div class="sample-location-row">
+    <div
+      class="sample-location-row"
+      [class.has-open-dropdown]="hasOpenDropdown"
+    >
       <!-- SAMPLE -->
       <div class="sample-location-field field-compact">
         @if (sampleLabel) {
@@ -97,6 +100,7 @@
           [disabled]="disabled"
           [attr.aria-required]="isSubframeRequired ? 'true' : null"
           [attr.aria-invalid]="hasSubframeError ? 'true' : null"
+          (openedChange)="onDropdownOpenedChange()"
           (valueChange)="onSubframeChange($event)"
         ></brb-dropdown>
         @if (showErrors && displayedSubframeError) {
@@ -127,6 +131,7 @@
           [disabled]="disabled"
           [attr.aria-required]="isStartBitRequired ? 'true' : null"
           [attr.aria-invalid]="hasStartBitError ? 'true' : null"
+          (openedChange)="onDropdownOpenedChange()"
           (valueChange)="onStartBitChange($event)"
         ></brb-dropdown>
         @if (showErrors && displayedStartBitError) {
@@ -157,6 +162,7 @@
           [disabled]="disabled"
           [attr.aria-required]="isEndBitRequired ? 'true' : null"
           [attr.aria-invalid]="hasEndBitError ? 'true' : null"
+          (openedChange)="onDropdownOpenedChange()"
           (valueChange)="onEndBitChange($event)"
         ></brb-dropdown>
         @if (showErrors && displayedEndBitError) {

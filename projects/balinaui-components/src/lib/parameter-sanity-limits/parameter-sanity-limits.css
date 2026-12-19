@@ -1,0 +1,153 @@
+:host {
+  /* Container */
+  --parameter-sanity-limits-background: #faf9fc;
+  --parameter-sanity-limits-border: 1px solid #dedbe3;
+  --parameter-sanity-limits-radius: 12px;
+  --parameter-sanity-limits-padding: 20px 24px;
+  --parameter-sanity-limits-row-gap: 18px;
+  --parameter-sanity-limits-col-gap: 32px;
+
+  /* Typography */
+  --parameter-sanity-limits-font-family: Arial, Helvetica, sans-serif;
+  --parameter-sanity-limits-label-color: #444444;
+  --parameter-sanity-limits-label-size: 14px;
+  --parameter-sanity-limits-label-weight: 700;
+
+  /* Controls */
+  --parameter-sanity-limits-control-height: 44px;
+  --parameter-sanity-limits-control-radius: 8px;
+  --parameter-sanity-limits-control-border: 1px solid #bdb9c3;
+
+  /* Validation & Error */
+  --parameter-sanity-limits-required-color: #dc2626;
+  --parameter-sanity-limits-error-color: #dc2626;
+  --parameter-sanity-limits-error-border: 1px solid #dc2626;
+  --parameter-sanity-limits-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--parameter-sanity-limits-font-family);
+}
+
+.parameter-sanity-limits-container {
+  --field-container-background: var(--parameter-sanity-limits-background);
+  --field-container-border: var(--parameter-sanity-limits-border);
+  --field-container-radius: var(--parameter-sanity-limits-radius);
+  --field-container-padding: var(--parameter-sanity-limits-padding);
+}
+
+:host(.parameter-sanity-limits-invalid) .parameter-sanity-limits-container {
+  --field-container-border: var(--parameter-sanity-limits-error-border);
+}
+
+.parameter-sanity-limits-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.parameter-sanity-limits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--parameter-sanity-limits-row-gap)
+    var(--parameter-sanity-limits-col-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.parameter-sanity-limits-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.parameter-sanity-limits-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--parameter-sanity-limits-label-color);
+  font-family: var(--parameter-sanity-limits-font-family);
+  font-size: var(--parameter-sanity-limits-label-size);
+  font-weight: var(--parameter-sanity-limits-label-weight);
+  line-height: 1.3;
+}
+
+.parameter-sanity-limits-required {
+  color: var(--parameter-sanity-limits-required-color);
+  font-weight: 700;
+}
+
+.parameter-sanity-limits-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--parameter-sanity-limits-control-height);
+  --textbox-radius: var(--parameter-sanity-limits-control-radius);
+  --textbox-border: var(--parameter-sanity-limits-control-border);
+  --textbox-font-family: var(--parameter-sanity-limits-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.parameter-sanity-limits-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--parameter-sanity-limits-control-height);
+  --dropdown-radius: var(--parameter-sanity-limits-control-radius);
+  --dropdown-border: var(--parameter-sanity-limits-control-border);
+  --dropdown-font-family: var(--parameter-sanity-limits-font-family);
+  width: 100%;
+}
+
+.parameter-sanity-limits-textbox.control-invalid {
+  --textbox-border: var(--parameter-sanity-limits-error-border);
+  --textbox-border-hover: var(--parameter-sanity-limits-error-color);
+  --textbox-border-focus: var(--parameter-sanity-limits-error-color);
+}
+
+.parameter-sanity-limits-dropdown.control-invalid {
+  --dropdown-border: var(--parameter-sanity-limits-error-border);
+  --dropdown-border-hover: var(--parameter-sanity-limits-error-color);
+  --dropdown-border-focus: var(--parameter-sanity-limits-error-color);
+}
+
+.parameter-sanity-limits-field-error {
+  color: var(--parameter-sanity-limits-error-color);
+  font-size: var(--parameter-sanity-limits-error-size);
+  line-height: 1.35;
+}
+
+.parameter-sanity-limits-overall-error {
+  margin: 0;
+  color: var(--parameter-sanity-limits-error-color);
+  font-size: var(--parameter-sanity-limits-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.parameter-sanity-limits-extra:empty {
+  display: none;
+}
+
+:host(.parameter-sanity-limits-disabled) {
+  opacity: 0.72;
+}
+
+:host(.parameter-sanity-limits-readonly) .parameter-sanity-limits-grid {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  :host {
+    --parameter-sanity-limits-padding: 16px;
+  }
+
+  .parameter-sanity-limits-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -55,12 +55,27 @@
 .sample-location-row {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   width: 100%;
   min-width: 0;
   gap: var(--sample-location-gap);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   box-sizing: border-box;
+}
+
+.sample-location-row::-webkit-scrollbar {
+  display: none;
+}
+
+.sample-location-row.has-open-dropdown {
+  position: relative;
+  z-index: 20;
+  padding-bottom: 320px;
+  margin-bottom: -320px;
 }
 
 .sample-location-field {
@@ -72,13 +87,13 @@
 }
 
 .field-compact {
-  flex: 0 1 var(--sample-location-compact-width);
-  min-width: 84px;
+  flex: 0 0 var(--sample-location-compact-width);
+  min-width: var(--sample-location-compact-width);
 }
 
 .field-grow {
-  flex: 1 1 135px;
-  min-width: 120px;
+  flex: 1 0 135px;
+  min-width: 135px;
 }
 
 .sample-location-label {
@@ -165,28 +180,11 @@
   :host {
     --sample-location-padding: 16px;
   }
-
-  .field-compact,
-  .field-grow {
-    flex: 1 1 calc(50% - 10px);
-    min-width: 140px;
-  }
 }
 
 @media (max-width: 480px) {
   :host {
     --sample-location-padding: 14px;
     --sample-location-radius: 10px;
-  }
-
-  .sample-location-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .field-compact,
-  .field-grow {
-    width: 100%;
-    flex: 1 1 100%;
   }
 }

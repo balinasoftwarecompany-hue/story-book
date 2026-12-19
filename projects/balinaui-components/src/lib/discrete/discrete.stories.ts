@@ -8,8 +8,7 @@ import { Discrete, DiscreteValue } from './discrete';
 
 const discreteTypeOptions = [
   { label: 'Single Bit', value: 'Single Bit' },
-  { label: 'Multi Bit', value: 'Multi Bit' },
-  { label: 'Coded', value: 'Coded' }
+  { label: 'Multi Bit', value: 'Multi Bit' }
 ];
 
 const meta: Meta<Discrete> = {

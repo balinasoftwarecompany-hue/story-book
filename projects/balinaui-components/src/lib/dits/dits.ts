@@ -99,8 +99,9 @@ export class Dits implements OnInit, OnChanges, ControlValueAccessor {
   @Input() resolutionPlaceholder = '';
   @Input() lengthPlaceholder = '';
 
-  // Dropdown behavior
+  // Dropdown & input behavior
   @Input() searchableDitsType = false;
+  @Input() numericInputType: 'number' | 'text' = 'number';
 
   // State & customization
   @Input() disabled = false;

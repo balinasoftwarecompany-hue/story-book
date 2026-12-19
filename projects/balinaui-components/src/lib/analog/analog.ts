@@ -117,9 +117,10 @@ export class Analog implements OnInit, OnChanges, ControlValueAccessor {
   @Input() arg3Placeholder = '';
   @Input() arg2Placeholder = '';
 
-  // Dropdown behavior
+  // Dropdown & input behavior
   @Input() searchableAnalogType = false;
   @Input() searchableBreakPoint = false;
+  @Input() numericInputType: 'number' | 'text' = 'number';
 
   // State & customization
   @Input() disabled = false;

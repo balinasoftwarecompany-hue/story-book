@@ -28,4 +28,6 @@ export * from './lib/analog/analog';
 export * from './lib/dits/dits';
 export * from './lib/discrete/discrete';
 export * from './lib/interpreted/interpreted';
+export * from './lib/parameter-basic-info/parameter-basic-info';
+export * from './lib/parameter-sanity-limits/parameter-sanity-limits';
 

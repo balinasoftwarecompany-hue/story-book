@@ -1,0 +1,150 @@
+@if (showContainer) {
+  <brb-field-container
+    class="parameter-basic-info-container"
+    [title]="title"
+    [ariaLabel]="ariaLabel"
+  >
+    <ng-container *ngTemplateOutlet="basicInfoContent"></ng-container>
+  </brb-field-container>
+} @else {
+  <ng-container *ngTemplateOutlet="basicInfoContent"></ng-container>
+}
+
+<ng-template #basicInfoContent>
+  <div
+    class="parameter-basic-info-layout"
+    [attr.aria-label]="!showContainer && ariaLabel ? ariaLabel : null"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="parameter-basic-info-grid">
+      <!-- MNEMONIC -->
+      <div class="parameter-basic-info-field">
+        @if (mnemonicLabel) {
+          <span class="parameter-basic-info-label">
+            {{ mnemonicLabel }}
+            @if (isMnemonicRequired) {
+              <span class="parameter-basic-info-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="parameter-basic-info-textbox"
+          [class.control-invalid]="hasMnemonicError"
+          [value]="mnemonic"
+          [placeholder]="mnemonicPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isMnemonicRequired ? 'true' : null"
+          [attr.aria-invalid]="hasMnemonicError ? 'true' : null"
+          (valueChange)="onMnemonicChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedMnemonicError) {
+          <span class="parameter-basic-info-field-error" role="alert">
+            {{ displayedMnemonicError }}
+          </span>
+        }
+      </div>
+
+      <!-- UNIT -->
+      <div class="parameter-basic-info-field">
+        @if (unitLabel) {
+          <span class="parameter-basic-info-label">
+            {{ unitLabel }}
+            @if (isUnitRequired) {
+              <span class="parameter-basic-info-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #unitDropdown
+          class="parameter-basic-info-dropdown"
+          [class.control-invalid]="hasUnitError"
+          [options]="unitOptions"
+          [value]="unit"
+          [placeholder]="unitPlaceholder"
+          [searchable]="searchableUnit"
+          [disabled]="disabled"
+          [attr.aria-required]="isUnitRequired ? 'true' : null"
+          [attr.aria-invalid]="hasUnitError ? 'true' : null"
+          (valueChange)="onUnitChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedUnitError) {
+          <span class="parameter-basic-info-field-error" role="alert">
+            {{ displayedUnitError }}
+          </span>
+        }
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="parameter-basic-info-field">
+        @if (descriptionLabel) {
+          <span class="parameter-basic-info-label">
+            {{ descriptionLabel }}
+            @if (isDescriptionRequired) {
+              <span class="parameter-basic-info-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="parameter-basic-info-textbox"
+          [class.control-invalid]="hasDescriptionError"
+          [value]="description"
+          [placeholder]="descriptionPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isDescriptionRequired ? 'true' : null"
+          [attr.aria-invalid]="hasDescriptionError ? 'true' : null"
+          (valueChange)="onDescriptionChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedDescriptionError) {
+          <span class="parameter-basic-info-field-error" role="alert">
+            {{ displayedDescriptionError }}
+          </span>
+        }
+      </div>
+
+      <!-- PARAMETER TYPE -->
+      <div class="parameter-basic-info-field">
+        @if (parameterTypeLabel) {
+          <span class="parameter-basic-info-label">
+            {{ parameterTypeLabel }}
+            @if (isParameterTypeRequired) {
+              <span class="parameter-basic-info-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #parameterTypeDropdown
+          class="parameter-basic-info-dropdown"
+          [class.control-invalid]="hasParameterTypeError"
+          [options]="parameterTypeOptions"
+          [value]="parameterType"
+          [placeholder]="parameterTypePlaceholder"
+          [searchable]="searchableParameterType"
+          [disabled]="disabled"
+          [attr.aria-required]="isParameterTypeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasParameterTypeError ? 'true' : null"
+          (valueChange)="onParameterTypeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedParameterTypeError) {
+          <span class="parameter-basic-info-field-error" role="alert">
+            {{ displayedParameterTypeError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="parameter-basic-info-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="parameter-basic-info-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</ng-template>

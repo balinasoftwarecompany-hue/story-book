@@ -1,0 +1,152 @@
+:host {
+  /* Container */
+  --parameter-basic-info-background: #faf9fc;
+  --parameter-basic-info-border: 1px solid #dedbe3;
+  --parameter-basic-info-radius: 12px;
+  --parameter-basic-info-padding: 20px 24px;
+  --parameter-basic-info-row-gap: 18px;
+  --parameter-basic-info-col-gap: 32px;
+
+  /* Typography */
+  --parameter-basic-info-font-family: Arial, Helvetica, sans-serif;
+  --parameter-basic-info-label-color: #444444;
+  --parameter-basic-info-label-size: 14px;
+  --parameter-basic-info-label-weight: 700;
+
+  /* Controls */
+  --parameter-basic-info-control-height: 44px;
+  --parameter-basic-info-control-radius: 8px;
+  --parameter-basic-info-control-border: 1px solid #bdb9c3;
+
+  /* Validation & Error */
+  --parameter-basic-info-required-color: #dc2626;
+  --parameter-basic-info-error-color: #dc2626;
+  --parameter-basic-info-error-border: 1px solid #dc2626;
+  --parameter-basic-info-error-size: 12px;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--parameter-basic-info-font-family);
+}
+
+.parameter-basic-info-container {
+  --field-container-background: var(--parameter-basic-info-background);
+  --field-container-border: var(--parameter-basic-info-border);
+  --field-container-radius: var(--parameter-basic-info-radius);
+  --field-container-padding: var(--parameter-basic-info-padding);
+}
+
+:host(.parameter-basic-info-invalid) .parameter-basic-info-container {
+  --field-container-border: var(--parameter-basic-info-error-border);
+}
+
+.parameter-basic-info-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.parameter-basic-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--parameter-basic-info-row-gap) var(--parameter-basic-info-col-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.parameter-basic-info-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.parameter-basic-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--parameter-basic-info-label-color);
+  font-family: var(--parameter-basic-info-font-family);
+  font-size: var(--parameter-basic-info-label-size);
+  font-weight: var(--parameter-basic-info-label-weight);
+  line-height: 1.3;
+}
+
+.parameter-basic-info-required {
+  color: var(--parameter-basic-info-required-color);
+  font-weight: 700;
+}
+
+.parameter-basic-info-textbox {
+  --textbox-width: 100%;
+  --textbox-height: var(--parameter-basic-info-control-height);
+  --textbox-radius: var(--parameter-basic-info-control-radius);
+  --textbox-border: var(--parameter-basic-info-control-border);
+  --textbox-font-family: var(--parameter-basic-info-font-family);
+  --textbox-padding: 0 14px;
+  width: 100%;
+}
+
+.parameter-basic-info-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--parameter-basic-info-control-height);
+  --dropdown-radius: var(--parameter-basic-info-control-radius);
+  --dropdown-border: var(--parameter-basic-info-control-border);
+  --dropdown-font-family: var(--parameter-basic-info-font-family);
+  width: 100%;
+}
+
+.parameter-basic-info-textbox.control-invalid {
+  --textbox-border: var(--parameter-basic-info-error-border);
+  --textbox-border-hover: var(--parameter-basic-info-error-color);
+  --textbox-border-focus: var(--parameter-basic-info-error-color);
+}
+
+.parameter-basic-info-dropdown.control-invalid {
+  --dropdown-border: var(--parameter-basic-info-error-border);
+  --dropdown-border-hover: var(--parameter-basic-info-error-color);
+  --dropdown-border-focus: var(--parameter-basic-info-error-color);
+}
+
+.parameter-basic-info-field-error {
+  color: var(--parameter-basic-info-error-color);
+  font-size: var(--parameter-basic-info-error-size);
+  line-height: 1.35;
+}
+
+.parameter-basic-info-overall-error {
+  margin: 0;
+  color: var(--parameter-basic-info-error-color);
+  font-size: var(--parameter-basic-info-error-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.parameter-basic-info-extra:empty {
+  display: none;
+}
+
+:host(.parameter-basic-info-disabled) {
+  opacity: 0.72;
+}
+
+:host(.parameter-basic-info-readonly) .parameter-basic-info-grid {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  :host {
+    --parameter-basic-info-padding: 16px;
+  }
+
+  .parameter-basic-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

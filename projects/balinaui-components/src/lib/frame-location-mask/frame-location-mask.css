@@ -3,14 +3,18 @@
   --frame-location-mask-background: #faf9fc;
   --frame-location-mask-border: 1px dashed #dedbe3;
   --frame-location-mask-radius: 12px;
-  --frame-location-mask-padding: 18px 22px;
-  --frame-location-mask-gap: 24px;
+  --frame-location-mask-padding: 20px 24px;
+  --frame-location-mask-col-gap: 16px;
+  --frame-location-mask-row-gap: 14px;
 
   /* Typography */
   --frame-location-mask-font-family: Arial, Helvetica, sans-serif;
-  --frame-location-mask-label-color: #444444;
+  --frame-location-mask-label-color: #333333;
   --frame-location-mask-label-size: 14px;
   --frame-location-mask-label-weight: 700;
+  --frame-location-mask-location-color: #222222;
+  --frame-location-mask-location-size: 14px;
+  --frame-location-mask-location-weight: 700;
   --frame-location-mask-helper-color: #777777;
   --frame-location-mask-helper-size: 13px;
 
@@ -49,7 +53,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  gap: 10px;
+  gap: 16px;
   box-sizing: border-box;
 }
 
@@ -61,27 +65,19 @@
   line-height: 1.4;
 }
 
-.frame-location-mask-row {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
+.frame-location-mask-grid {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.72fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--frame-location-mask-col-gap);
   width: 100%;
-  min-width: 0;
-  gap: 16px var(--frame-location-mask-gap);
   box-sizing: border-box;
 }
 
-.frame-location-mask-field {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1 1 240px;
-  min-width: 0;
-  gap: 8px;
+.frame-location-mask-header-row {
+  align-items: center;
 }
 
-.frame-location-mask-label {
+.frame-location-mask-col-label {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -90,7 +86,6 @@
   font-size: var(--frame-location-mask-label-size);
   font-weight: var(--frame-location-mask-label-weight);
   line-height: 1.3;
-  white-space: nowrap;
 }
 
 .frame-location-mask-required {
@@ -98,20 +93,49 @@
   font-weight: 700;
 }
 
-.frame-location-mask-textbox {
-  --textbox-width: 100%;
-  --textbox-height: var(--frame-location-mask-control-height);
-  --textbox-radius: var(--frame-location-mask-control-radius);
-  --textbox-border: var(--frame-location-mask-control-border);
-  --textbox-font-family: var(--frame-location-mask-font-family);
-  --textbox-padding: 0 14px;
+.frame-location-mask-rows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--frame-location-mask-row-gap);
+  box-sizing: border-box;
+}
+
+.frame-location-mask-row {
+  align-items: start;
+}
+
+.frame-location-mask-location {
+  display: flex;
+  align-items: center;
+  min-height: var(--frame-location-mask-control-height);
+  color: var(--frame-location-mask-location-color);
+  font-family: var(--frame-location-mask-font-family);
+  font-size: var(--frame-location-mask-location-size);
+  font-weight: var(--frame-location-mask-location-weight);
+  line-height: 1.3;
+}
+
+.frame-location-mask-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.frame-location-mask-dropdown {
+  --dropdown-width: 100%;
+  --dropdown-height: var(--frame-location-mask-control-height);
+  --dropdown-radius: var(--frame-location-mask-control-radius);
+  --dropdown-border: var(--frame-location-mask-control-border);
+  --dropdown-font-family: var(--frame-location-mask-font-family);
   width: 100%;
 }
 
-.frame-location-mask-textbox.control-invalid {
-  --textbox-border: var(--frame-location-mask-error-border);
-  --textbox-border-hover: var(--frame-location-mask-error-color);
-  --textbox-border-focus: var(--frame-location-mask-error-color);
+.frame-location-mask-dropdown.control-invalid {
+  --dropdown-border: var(--frame-location-mask-error-border);
+  --dropdown-border-hover: var(--frame-location-mask-error-color);
+  --dropdown-border-focus: var(--frame-location-mask-error-color);
 }
 
 .frame-location-mask-field-error {
@@ -136,31 +160,26 @@
   opacity: 0.72;
 }
 
-:host(.frame-location-mask-readonly) .frame-location-mask-row {
+:host(.frame-location-mask-readonly) .frame-location-mask-rows {
   pointer-events: none;
   user-select: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   :host {
     --frame-location-mask-padding: 16px;
-    --frame-location-mask-gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  :host {
-    --frame-location-mask-padding: 14px;
-    --frame-location-mask-radius: 10px;
   }
 
-  .frame-location-mask-row {
-    flex-direction: column;
-    align-items: stretch;
+  .frame-location-mask-header-row {
+    display: none;
   }
 
-  .frame-location-mask-field {
-    width: 100%;
-    flex: 1 1 100%;
+  .frame-location-mask-grid {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .frame-location-mask-location {
+    min-height: auto;
   }
 }

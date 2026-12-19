@@ -1,0 +1,152 @@
+@if (showContainer) {
+  <brb-field-container
+    class="parameter-sanity-limits-container"
+    [title]="title"
+    [ariaLabel]="ariaLabel"
+  >
+    <ng-container *ngTemplateOutlet="sanityLimitsContent"></ng-container>
+  </brb-field-container>
+} @else {
+  <ng-container *ngTemplateOutlet="sanityLimitsContent"></ng-container>
+}
+
+<ng-template #sanityLimitsContent>
+  <div
+    class="parameter-sanity-limits-layout"
+    [attr.aria-label]="!showContainer && ariaLabel ? ariaLabel : null"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-invalid]="hasVisibleError ? 'true' : null"
+  >
+    <div class="parameter-sanity-limits-grid">
+      <!-- SUB TYPE -->
+      <div class="parameter-sanity-limits-field">
+        @if (subTypeLabel) {
+          <span class="parameter-sanity-limits-label">
+            {{ subTypeLabel }}
+            @if (isSubTypeRequired) {
+              <span class="parameter-sanity-limits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #subTypeDropdown
+          class="parameter-sanity-limits-dropdown"
+          [class.control-invalid]="hasSubTypeError"
+          [options]="subTypeOptions"
+          [value]="subType"
+          [placeholder]="subTypePlaceholder"
+          [searchable]="searchableSubType"
+          [disabled]="disabled"
+          [attr.aria-required]="isSubTypeRequired ? 'true' : null"
+          [attr.aria-invalid]="hasSubTypeError ? 'true' : null"
+          (valueChange)="onSubTypeChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedSubTypeError) {
+          <span class="parameter-sanity-limits-field-error" role="alert">
+            {{ displayedSubTypeError }}
+          </span>
+        }
+      </div>
+
+      <!-- SANITY FLOOR -->
+      <div class="parameter-sanity-limits-field">
+        @if (sanityFloorLabel) {
+          <span class="parameter-sanity-limits-label">
+            {{ sanityFloorLabel }}
+            @if (isSanityFloorRequired) {
+              <span class="parameter-sanity-limits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="parameter-sanity-limits-textbox"
+          [class.control-invalid]="hasSanityFloorError"
+          [type]="sanityInputType"
+          [value]="sanityFloor"
+          [placeholder]="sanityFloorPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isSanityFloorRequired ? 'true' : null"
+          [attr.aria-invalid]="hasSanityFloorError ? 'true' : null"
+          (valueChange)="onSanityFloorChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedSanityFloorError) {
+          <span class="parameter-sanity-limits-field-error" role="alert">
+            {{ displayedSanityFloorError }}
+          </span>
+        }
+      </div>
+
+      <!-- BUFFER -->
+      <div class="parameter-sanity-limits-field">
+        @if (bufferLabel) {
+          <span class="parameter-sanity-limits-label">
+            {{ bufferLabel }}
+            @if (isBufferRequired) {
+              <span class="parameter-sanity-limits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-dropdown
+          #bufferDropdown
+          class="parameter-sanity-limits-dropdown"
+          [class.control-invalid]="hasBufferError"
+          [options]="bufferOptions"
+          [value]="buffer"
+          [placeholder]="bufferPlaceholder"
+          [searchable]="searchableBuffer"
+          [disabled]="disabled"
+          [attr.aria-required]="isBufferRequired ? 'true' : null"
+          [attr.aria-invalid]="hasBufferError ? 'true' : null"
+          (valueChange)="onBufferChange($event)"
+        ></brb-dropdown>
+        @if (showErrors && displayedBufferError) {
+          <span class="parameter-sanity-limits-field-error" role="alert">
+            {{ displayedBufferError }}
+          </span>
+        }
+      </div>
+
+      <!-- SANITY CEILING -->
+      <div class="parameter-sanity-limits-field">
+        @if (sanityCeilingLabel) {
+          <span class="parameter-sanity-limits-label">
+            {{ sanityCeilingLabel }}
+            @if (isSanityCeilingRequired) {
+              <span class="parameter-sanity-limits-required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+        <brb-text-box
+          class="parameter-sanity-limits-textbox"
+          [class.control-invalid]="hasSanityCeilingError"
+          [type]="sanityInputType"
+          [value]="sanityCeiling"
+          [placeholder]="sanityCeilingPlaceholder"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [attr.aria-required]="isSanityCeilingRequired ? 'true' : null"
+          [attr.aria-invalid]="hasSanityCeilingError ? 'true' : null"
+          (valueChange)="onSanityCeilingChange($event)"
+        ></brb-text-box>
+        @if (showErrors && displayedSanityCeilingError) {
+          <span class="parameter-sanity-limits-field-error" role="alert">
+            {{ displayedSanityCeilingError }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- OVERALL ERROR -->
+    @if (showErrors && displayedOverallError) {
+      <p class="parameter-sanity-limits-overall-error" role="alert">
+        {{ displayedOverallError }}
+      </p>
+    }
+
+    <!-- OPTIONAL DEVELOPER CONTENT -->
+    <div class="parameter-sanity-limits-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</ng-template>

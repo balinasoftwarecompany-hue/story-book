@@ -51,6 +51,7 @@
         <brb-text-box
           class="analog-textbox"
           [class.control-invalid]="hasMinCntError"
+          [type]="numericInputType"
           [value]="minCnt"
           [placeholder]="minCntPlaceholder"
           [disabled]="disabled"
@@ -108,6 +109,7 @@
         <brb-text-box
           class="analog-textbox"
           [class.control-invalid]="hasArg1Error"
+          [type]="numericInputType"
           [value]="arg1"
           [placeholder]="arg1Placeholder"
           [disabled]="disabled"
@@ -135,6 +137,7 @@
         <brb-text-box
           class="analog-textbox"
           [class.control-invalid]="hasMaxCntError"
+          [type]="numericInputType"
           [value]="maxCnt"
           [placeholder]="maxCntPlaceholder"
           [disabled]="disabled"
@@ -162,6 +165,7 @@
         <brb-text-box
           class="analog-textbox"
           [class.control-invalid]="hasArg3Error"
+          [type]="numericInputType"
           [value]="arg3"
           [placeholder]="arg3Placeholder"
           [disabled]="disabled"
@@ -190,6 +194,7 @@
         <brb-text-box
           class="analog-textbox"
           [class.control-invalid]="hasArg2Error"
+          [type]="numericInputType"
           [value]="arg2"
           [placeholder]="arg2Placeholder"
           [disabled]="disabled"

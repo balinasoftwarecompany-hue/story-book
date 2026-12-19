@@ -73,6 +73,7 @@
         <brb-text-box
           class="dits-textbox"
           [class.control-invalid]="hasResolutionError"
+          [type]="numericInputType"
           [value]="resolution"
           [placeholder]="resolutionPlaceholder"
           [disabled]="disabled"
@@ -101,6 +102,7 @@
         <brb-text-box
           class="dits-textbox"
           [class.control-invalid]="hasLengthError"
+          [type]="numericInputType"
           [value]="length"
           [placeholder]="lengthPlaceholder"
           [disabled]="disabled"

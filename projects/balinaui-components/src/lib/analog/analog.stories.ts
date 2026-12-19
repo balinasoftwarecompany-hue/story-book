@@ -8,12 +8,10 @@ import { Analog, AnalogValue } from './analog';
 
 const analogTypeOptions = [
   { label: 'Linear', value: 'Linear' },
-  { label: 'Polynomial', value: 'Polynomial' },
-  { label: 'Piecewise Linear', value: 'Piecewise Linear' },
-  { label: 'Lookup Table', value: 'Lookup Table' }
+  { label: 'Polynomial', value: 'Polynomial' }
 ];
 
-const breakPointOptions = Array.from({ length: 10 }, (_, i) => ({
+const breakPointOptions = Array.from({ length: 8 }, (_, i) => ({
   label: String(i + 1),
   value: String(i + 1)
 }));

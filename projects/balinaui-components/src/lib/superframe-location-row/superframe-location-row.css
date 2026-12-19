@@ -55,12 +55,27 @@
 .superframe-location-row {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   width: 100%;
   min-width: 0;
   gap: var(--superframe-location-gap);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   box-sizing: border-box;
+}
+
+.superframe-location-row::-webkit-scrollbar {
+  display: none;
+}
+
+.superframe-location-row.has-open-dropdown {
+  position: relative;
+  z-index: 20;
+  padding-bottom: 320px;
+  margin-bottom: -320px;
 }
 
 .superframe-location-field {
@@ -72,13 +87,13 @@
 }
 
 .field-compact {
-  flex: 0 1 var(--superframe-location-compact-width);
-  min-width: 96px;
+  flex: 0 0 var(--superframe-location-compact-width);
+  min-width: var(--superframe-location-compact-width);
 }
 
 .field-grow {
-  flex: 1 1 135px;
-  min-width: 120px;
+  flex: 1 0 135px;
+  min-width: 135px;
 }
 
 .superframe-location-label {
@@ -165,28 +180,11 @@
   :host {
     --superframe-location-padding: 16px;
   }
-
-  .field-compact,
-  .field-grow {
-    flex: 1 1 calc(50% - 10px);
-    min-width: 140px;
-  }
 }
 
 @media (max-width: 480px) {
   :host {
     --superframe-location-padding: 14px;
     --superframe-location-radius: 10px;
-  }
-
-  .superframe-location-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .field-compact,
-  .field-grow {
-    width: 100%;
-    flex: 1 1 100%;
   }
 }

@@ -281,6 +281,14 @@ export class SampleLocationRow implements OnInit, OnChanges, ControlValueAccesso
     return Object.keys(this.fieldErrors).length > 0;
   }
 
+  get hasOpenDropdown(): boolean {
+    return Boolean(
+      this.subframeDropdown?.isOpen ||
+        this.startBitDropdown?.isOpen ||
+        this.endBitDropdown?.isOpen
+    );
+  }
+
   get isValid(): boolean {
     return Object.keys(this.evaluateAllErrors()).length === 0;
   }
@@ -415,6 +423,10 @@ export class SampleLocationRow implements OnInit, OnChanges, ControlValueAccesso
   @HostListener('keydown.escape')
   onEscapeKey(): void {
     this.closeAllDropdowns();
+  }
+
+  onDropdownOpenedChange(): void {
+    this.cdr.markForCheck();
   }
 
   onSampleChange(value: string): void {

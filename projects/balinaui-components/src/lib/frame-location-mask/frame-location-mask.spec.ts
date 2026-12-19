@@ -4,8 +4,13 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import {
   FrameLocationMask,
-  FrameLocationMaskValue
+  FrameLocationMaskRow
 } from './frame-location-mask';
+
+const sampleRows: FrameLocationMaskRow[] = [
+  { location: 'LSD', startBit: '', endBit: '' },
+  { location: 'MSD', startBit: '', endBit: '' }
+];
 
 @Component({
   standalone: true,
@@ -15,18 +20,18 @@ import {
       <brb-frame-location-mask
         formControlName="mask"
         [required]="true"
-        [maskLsbRequiredMessage]="'Mask LSB is required.'"
-        [maskMsbRequiredMessage]="'Mask MSB is required.'"
+        [startBitRequiredMessage]="'Start bit is required.'"
+        [endBitRequiredMessage]="'End bit is required.'"
       ></brb-frame-location-mask>
     </form>
   `
 })
 class FrameLocationMaskFormHost {
   form = new FormGroup({
-    mask: new FormControl<FrameLocationMaskValue>({
-      maskLsb: '1',
-      maskMsb: '12'
-    })
+    mask: new FormControl<FrameLocationMaskRow[]>([
+      { location: 'LSD', startBit: '1', endBit: '12' },
+      { location: 'MSD', startBit: '1', endBit: '8' }
+    ])
   });
 }
 
@@ -49,40 +54,62 @@ describe('FrameLocationMask', () => {
     expect(component).toBeTruthy();
     expect(component.title).toBe('');
     expect(component.helperText).toBe('');
-    expect(component.maskLsbLabel).toBe('');
-    expect(component.maskMsbLabel).toBe('');
+    expect(component.locationColumnLabel).toBe('');
+    expect(component.startBitColumnLabel).toBe('');
+    expect(component.endBitColumnLabel).toBe('');
   });
 
-  it('should display helperText when provided', () => {
-    fixture.componentRef.setInput('helperText', 'Required while overlap is on');
+  it('should render helperText, column headers, and location rows', () => {
+    fixture.componentRef.setInput(
+      'helperText',
+      'Set a mask start and end bit for each location.'
+    );
+    fixture.componentRef.setInput('locationColumnLabel', 'Location');
+    fixture.componentRef.setInput('startBitColumnLabel', 'Start Bit');
+    fixture.componentRef.setInput('endBitColumnLabel', 'End Bit');
+    fixture.componentRef.setInput('rows', sampleRows);
     fixture.detectChanges();
 
     const helperEl: HTMLElement | null = fixture.nativeElement.querySelector(
       '.frame-location-mask-helper'
     );
-    expect(helperEl?.textContent?.trim()).toBe('Required while overlap is on');
+    const rowEls: NodeListOf<HTMLElement> =
+      fixture.nativeElement.querySelectorAll('.frame-location-mask-row');
+
+    expect(helperEl?.textContent?.trim()).toBe(
+      'Set a mask start and end bit for each location.'
+    );
+    expect(rowEls.length).toBe(2);
   });
 
-  it('should emit individual and combined value changes', () => {
-    const emitted: FrameLocationMaskValue[] = [];
+  it('should emit updated rows when startBit or endBit changes', () => {
+    fixture.componentRef.setInput('rows', sampleRows);
+    fixture.detectChanges();
+
+    const emitted: FrameLocationMaskRow[][] = [];
     component.valueChange.subscribe((v) => emitted.push(v));
 
-    component.onMaskLsbChange('2');
-    component.onMaskMsbChange('10');
+    component.onStartBitChange(0, '1');
+    component.onEndBitChange(0, '12');
 
-    expect(component.value).toEqual({ maskLsb: '2', maskMsb: '10' });
+    expect(component.value[0]).toEqual({
+      location: 'LSD',
+      startBit: '1',
+      endBit: '12'
+    });
     expect(emitted.length).toBe(2);
   });
 
-  it('should validate required fields via validate() and support custom validator', () => {
+  it('should validate required startBit and endBit for each row', () => {
+    fixture.componentRef.setInput('rows', sampleRows);
     fixture.componentRef.setInput('required', true);
     fixture.componentRef.setInput(
-      'maskLsbRequiredMessage',
-      'Mask LSB is required.'
+      'startBitRequiredMessage',
+      'Start bit is required.'
     );
     fixture.componentRef.setInput(
-      'maskMsbRequiredMessage',
-      'Mask MSB is required.'
+      'endBitRequiredMessage',
+      'End bit is required.'
     );
     fixture.detectChanges();
 
@@ -90,9 +117,13 @@ describe('FrameLocationMask', () => {
     fixture.detectChanges();
 
     expect(result.valid).toBe(false);
-    expect(result.errors).toEqual({
-      maskLsb: 'Mask LSB is required.',
-      maskMsb: 'Mask MSB is required.'
+    expect(result.errors.rows?.[0]).toEqual({
+      startBit: 'Start bit is required.',
+      endBit: 'End bit is required.'
+    });
+    expect(result.errors.rows?.[1]).toEqual({
+      startBit: 'Start bit is required.',
+      endBit: 'End bit is required.'
     });
     expect(
       fixture.nativeElement.classList.contains('frame-location-mask-invalid')
@@ -100,35 +131,56 @@ describe('FrameLocationMask', () => {
   });
 
   it('should block edits when readonly or disabled', () => {
+    fixture.componentRef.setInput('rows', sampleRows);
     fixture.componentRef.setInput('readonly', true);
     fixture.detectChanges();
-    component.onMaskLsbChange('5');
-    expect(component.maskLsb).toBe('');
+
+    component.onStartBitChange(0, '3');
+    expect(component.rows[0].startBit).toBe('');
 
     fixture.componentRef.setInput('readonly', false);
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
-    component.onMaskMsbChange('9');
-    expect(component.maskMsb).toBe('');
+
+    component.onEndBitChange(0, '8');
+    expect(component.rows[0].endBit).toBe('');
   });
 
-  it('should reset values and clear errors via reset()', () => {
+  it('should reset row bit selections and clear errors via reset()', () => {
+    fixture.componentRef.setInput('rows', [
+      { location: 'LSD', startBit: '1', endBit: '12' }
+    ]);
     fixture.componentRef.setInput('required', true);
     fixture.detectChanges();
 
+    component.onStartBitChange(0, '');
     component.validate();
     expect(component.hasVisibleError).toBe(true);
 
-    component.reset({ maskLsb: '1', maskMsb: '8' });
+    component.reset();
     fixture.detectChanges();
 
-    expect(component.value).toEqual({ maskLsb: '1', maskMsb: '8' });
+    expect(component.rows).toEqual([
+      { location: 'LSD', startBit: '', endBit: '' }
+    ]);
     expect(component.hasVisibleError).toBe(false);
+  });
+
+  it('should render without brb-field-container when showContainer is false', () => {
+    fixture.componentRef.setInput('showContainer', false);
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('brb-field-container')
+    ).toBeNull();
+    expect(
+      fixture.nativeElement.classList.contains('frame-location-mask-bare')
+    ).toBe(true);
   });
 });
 
 describe('FrameLocationMask Reactive Forms Integration', () => {
-  it('should sync value, disabled state, and validation with FormControl', async () => {
+  it('should sync rows, disabled state, and validation with FormControl', async () => {
     await TestBed.configureTestingModule({
       imports: [FrameLocationMaskFormHost]
     }).compileComponents();
@@ -141,18 +193,18 @@ describe('FrameLocationMask Reactive Forms Integration', () => {
     const mask = hostFixture.debugElement.children[0].children[0]
       .componentInstance as FrameLocationMask;
 
-    expect(mask.maskLsb).toBe('1');
-    expect(mask.maskMsb).toBe('12');
+    expect(mask.rows.length).toBe(2);
+    expect(mask.rows[0].startBit).toBe('1');
     expect(host.form.valid).toBe(true);
 
-    mask.onMaskLsbChange('4');
-    expect(host.form.controls.mask.value?.maskLsb).toBe('4');
+    mask.onEndBitChange(0, '10');
+    expect(host.form.controls.mask.value?.[0].endBit).toBe('10');
 
     host.form.controls.mask.disable();
     expect(mask.disabled).toBe(true);
 
     host.form.controls.mask.enable();
-    mask.onMaskLsbChange('');
+    mask.onStartBitChange(0, '');
     expect(host.form.controls.mask.invalid).toBe(true);
   });
 });

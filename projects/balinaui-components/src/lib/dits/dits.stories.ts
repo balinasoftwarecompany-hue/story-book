@@ -9,8 +9,7 @@ import { Dits, DitsValue } from './dits';
 const ditsTypeOptions = [
   { label: 'BNR', value: 'BNR' },
   { label: 'BCD', value: 'BCD' },
-  { label: 'ISO5', value: 'ISO5' },
-  { label: 'Discrete', value: 'Discrete' }
+  { label: 'Character', value: 'Character' }
 ];
 
 const meta: Meta<Dits> = {
